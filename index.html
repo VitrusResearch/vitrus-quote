@@ -1114,26 +1114,18 @@ const DYES = [
           :`Full detail: ${f.tris.toLocaleString()} triangles, corners rounded to 0.01 mm. Original: ${stl.name}, ${num(S.file?S.file.size/1e6:0,1)} MB.`)};
     }catch(e){return {send:false,note:`Couldn't prepare the part file (${e.message}); ask the customer for it.`};}
   }
-  /* One email: the estimate fields and the 3MF go in a single regular form post (FormSubmit only
-     attaches files from a regular post). It posts into a hidden frame so the customer stays on the page.
-     The frame's reply can't be read across sites, so "sent" means FormSubmit answered the post. */
-  function postEstimate(fields,f){
-    return new Promise((res,rej)=>{
-      let done=false; const fin=(ok,msg)=>{if(done)return;done=true;ok?res():rej(new Error(msg));};
-      try{
-        let fr=$("fileSink");
-        if(!fr){fr=document.createElement("iframe");fr.name="fileSink";fr.id="fileSink";fr.hidden=true;fr.title="";document.body.appendChild(fr);}
-        const form=document.createElement("form"); form.method="POST"; form.enctype="multipart/form-data"; form.target="fileSink"; form.hidden=true;
-        form.action=`https://formsubmit.co/${encodeURIComponent(CONFIG.sendTo)}`;
-        Object.entries(fields).forEach(([n,v])=>{const i=document.createElement("textarea");i.name=n;i.value=v;form.appendChild(i);});
-        if(f){const fi=document.createElement("input"); fi.type="file"; fi.name="attachment";
-          const dt=new DataTransfer(); dt.items.add(new File([f.blob],`${S.qno}.3mf`,{type:"model/3mf"})); fi.files=dt.files; form.appendChild(fi);}
-        document.body.appendChild(form);
-        fr.onload=()=>{fin(true);setTimeout(()=>form.remove(),200);};
-        if(!navigator.onLine) return fin(false,"you appear to be offline");
-        form.submit(); setTimeout(()=>fin(false,"no reply from the email service"),45000);
-      }catch(e){fin(false,e.message);}
-    });
+  /* One email: the estimate fields and the 3MF go in a single regular (non-AJAX) FormSubmit post, the only
+     kind FormSubmit attaches files from. It's sent with fetch in "no-cors" mode: the reply can't be read,
+     but the call finishes when FormSubmit has received the whole upload and answered, and fails on a
+     network error. (A hidden-frame post worked but never reported back, because FormSubmit's reply
+     won't load inside a frame.) */
+  async function postEstimate(fields,f){
+    const fd=new FormData(); Object.entries(fields).forEach(([k,v])=>fd.append(k,v));
+    if(f) fd.append("attachment",new File([f.blob],`${S.qno}.3mf`,{type:"model/3mf"}));
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),120000);
+    try{await fetch(`https://formsubmit.co/${encodeURIComponent(CONFIG.sendTo)}`,{method:"POST",body:fd,mode:"no-cors",signal:ctl.signal});}
+    catch(e){throw new Error(ctl.signal.aborted?"the upload took too long":navigator.onLine?"the connection dropped":"you appear to be offline");}
+    finally{clearTimeout(timer);}
   }
   async function send(){
     const st=$("sendStatus"), em=$("cEmail").value.trim();
