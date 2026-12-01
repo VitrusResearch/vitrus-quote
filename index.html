@@ -437,7 +437,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
           <label class="field"><span>Phone</span><input class="tb" id="cPhone" type="tel" autocomplete="tel"></label>
         </div>
         <label class="field" style="margin-top:10px"><span>Notes for us (deadline, tolerances, inserts)</span><textarea class="tb" id="cNotes"></textarea></label>
-        <label class="opt"><input type="checkbox" id="cAttach" checked> <span>Attach my STL so Vitrus can review the part</span></label>
+        <label class="opt"><input type="checkbox" id="cAttach" checked> <span>Include my STL so Vitrus can review the part</span></label>
         <div class="status" id="sendStatus" role="status"></div>
       </fieldset>
     </section>
@@ -542,9 +542,8 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
    worksheet and rebuild this page with it. Nothing here is fetched live.
    ====================================================================== */
 const CONFIG = {
-  // FormSubmit target. After the first send, FormSubmit emails you an activation link and a
-  // random alias string; paste that alias here so your address isn't visible in the page source.
-  sendTo: "Inquire@VitrusResearch.com",
+  // FormSubmit target: the alias keeps the inbox address out of the page source.
+  sendTo: "68f6360df6347f93966ff01bc1b44cf5",   // FormSubmit alias for Inquire@VitrusResearch.com
   maxDimIn: 14              // parts bigger than this get a "we'll confirm" note
 };
 const PRICING = JSON.parse(document.getElementById("pricing").textContent);
@@ -939,7 +938,7 @@ const DYES = [
   function newQno(){
     const d=new Date(),p=n=>String(n).padStart(2,"0"),A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let r="";const b=new Uint8Array(4);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(b);b.forEach(v=>r+=A[v%A.length]);
-    return `VR-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;
+    return `quote-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;
   }
   function quoteData(){
     const m=matById(S.mat), p=price(m,S.ship), c=colorInfo(m), now=new Date(), until=new Date(now.getTime()+(PRICING.quoteValidDays||30)*864e5);
@@ -960,7 +959,7 @@ const DYES = [
     if(!S.qno) S.qno=newQno();
     const q=quoteData(), fmt=d=>d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
     renderShip(q.p);
-    $("qNo").textContent="Quote "+S.qno; $("qDate").textContent=fmt(q.now);
+    $("qNo").textContent=S.qno; $("qDate").textContent=fmt(q.now);
     $("qPart").innerHTML=summaryKv(q.m,q.p,q.c);
     const em=$("cEmail").value.trim(), nm=$("cName").value.trim(), co=$("cCompany").value.trim();
     $("qFor").innerHTML=`${nm?`<dt>Name</dt><dd>${esc(nm)}</dd>`:""}${co?`<dt>Company</dt><dd>${esc(co)}</dd>`:""}<dt>Email</dt><dd>${em?esc(em):"Enter it below"}</dd><dt>Valid until</dt><dd>${fmt(q.until)}</dd>`;
@@ -990,11 +989,26 @@ const DYES = [
       `Shipping: ${SHIPN[S.ship]} ${usd(p.ship)}, ${num(p.shipLb,2)} lb packed`].join("\n");
   }
   function quoteText(q){
-    return [`Quote ${S.qno}`,`Date: ${q.now.toLocaleString()}`,`Part: ${stl.name}${stl.sel!=="all"?`, part ${+stl.sel+1}`:""}`,
+    return [`${S.qno}`,`Date: ${q.now.toLocaleString()}`,`Part: ${stl.name}${stl.sel!=="all"?`, part ${+stl.sel+1}`:""}`,
       `Size: ${partDims().map(x=>num(x,2)).join(" x ")} in (file units: ${$("units").value})`,`Volume: ${num(partCc()/CC_PER_IN3,3)} in3 each`,
       `Quantity: ${q.p.qty}`,`Material: ${q.m.pn} ${q.m.label} (${q.m.hard})`,`Color: ${q.c.label}`,`Finish: ${S.surface==="smooth"?"Smooth":"Standard"} surface, ${FIN[S.finish]}`,
       ...q.lines.map(l=>`${l.item}: ${l.qty} x ${cell(l,l.each)} = ${l.tbd?"TBD":(l.incl||l.free)?"$0.00":usd(l.amt)}`),
       `Estimated total: ${usd(q.total)}`].join("\n");
+  }
+  /* The STL as plain ASCII text for the email: paste into Notepad and save as .stl.
+     FormSubmit doesn't reliably attach files from this kind of form, so the part travels as text. */
+  const STL_TEXT_MAX=4.5e6;
+  function stlText(){
+    const P=stl.P, T=stl.T, g=v=>{const s=String(+(+v).toPrecision(7));return s==="-0"?"0":s;}, n=v=>{const s=String(+v.toFixed(4));return s==="-0"?"0":s;};
+    const out=[`solid ${S.qno} units=${$("units").value}`];
+    for(let t=0;t<T;t++){const o=t*9;
+      const ux=P[o+3]-P[o],uy=P[o+4]-P[o+1],uz=P[o+5]-P[o+2],vx=P[o+6]-P[o],vy=P[o+7]-P[o+1],vz=P[o+8]-P[o+2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx; const l=Math.hypot(nx,ny,nz)||1;
+      out.push(`facet normal ${n(nx/l)} ${n(ny/l)} ${n(nz/l)}`,"outer loop",
+        `vertex ${g(P[o])} ${g(P[o+1])} ${g(P[o+2])}`,`vertex ${g(P[o+3])} ${g(P[o+4])} ${g(P[o+5])}`,`vertex ${g(P[o+6])} ${g(P[o+7])} ${g(P[o+8])}`,
+        "endloop","endfacet");}
+    out.push(`endsolid ${S.qno}`);
+    return out.join("\n");
   }
   async function send(){
     const st=$("sendStatus"), em=$("cEmail").value.trim();
@@ -1002,23 +1016,29 @@ const DYES = [
     if(IN_VIEWER){st.className="status err";st.textContent="Sending is turned off in this preview. On your website, this sends the quote to Vitrus and opens the save-as-PDF dialog.";return;}
     const q=quoteData(), btn=$("send"); btn.disabled=true; st.className="status"; st.textContent="Sending your quote…";
     const fields={
-      _subject:`Vitrus Quote ${S.qno}`, _template:"table", _captcha:"false",
+      _subject:`Vitrus ${S.qno}`, _template:"table", _captcha:"false",
       _autoresponse:`Thanks for your request. Your Vitrus Research quote number is ${S.qno}, estimated at ${usd(q.total)}. We'll review your part and confirm the final price by email.`,
       "Quote number":S.qno, name:$("cName").value.trim(), email:em, company:$("cCompany").value.trim(), phone:$("cPhone").value.trim(),
       "Ship to ZIP":S.ship==="pickup"?"Pickup":$("cZip").value.trim(), notes:$("cNotes").value.trim(), "Estimated total":usd(q.total),
       "Quote details":quoteText(q), "Shop numbers (not shown to customer)":backendText(q)};
+    let stlNote="Customer chose not to include the STL.", txt="";
+    if($("cAttach").checked){txt=stlText();
+      stlNote=txt.length>STL_TEXT_MAX?`STL too large to include as text (${num(txt.length/1e6,1)} MB, ${stl.T.toLocaleString()} triangles); ask the customer to email it.`
+        :`Below: ${stl.name}, ${stl.T.toLocaleString()} triangles, file units ${$("units").value}. Copy everything from "solid" to "endsolid" into Notepad and save it as ${S.qno}.stl.`;
+      if(txt.length>STL_TEXT_MAX) txt="";}
     const post=async withFile=>{
       const fd=new FormData(); Object.entries(fields).forEach(([k,v])=>fd.append(k,v));
-      if(withFile&&S.file) fd.append("attachment",S.file,S.file.name);
+      fd.append("STL file",withFile&&txt?stlNote:(txt?"STL text didn't go through with this request; ask the customer to email the file.":stlNote));
+      if(withFile&&txt) fd.append("STL text",txt);
       const r=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.sendTo)}`,{method:"POST",body:fd,headers:{Accept:"application/json"}});
       const j=await r.json().catch(()=>({})); if(!r.ok||String(j.success)!=="true") throw new Error(j.message||("HTTP "+r.status)); return j;
     };
     try{
-      try{await post($("cAttach").checked);}catch(e){if($("cAttach").checked) await post(false); else throw e;}
+      try{await post(!!txt);}catch(e){if(txt) await post(false); else throw e;}
       S.sent=true; st.className="status ok";
       st.textContent=`Sent. Your quote number is ${S.qno}; a confirmation is on its way to ${em}. Choose "Save as PDF" in the print window to keep a copy.`;
       refresh(); setTimeout(()=>window.print(),400);
-    }catch(e){st.className="status err";st.textContent=`We couldn't send that (${e.message}). Try again, or email Inquire@VitrusResearch.com with quote ${S.qno}.`;}
+    }catch(e){st.className="status err";st.textContent=`We couldn't send that (${e.message}). Try again, or email Inquire@VitrusResearch.com with ${S.qno}.`;}
     btn.disabled=false;
   }
   $("send").addEventListener("click",send);
@@ -1129,7 +1149,7 @@ const DYES = [
     $("next").hidden=S.step===3; $("send").hidden=S.step!==3; $("print").hidden=S.step!==3||!S.sent;
     $("next").disabled=!canNext()||S.busy;
     const qtyMsg=S.step===0&&stl&&$("sizeOk").checked&&S.qty<PRICING.minQty?`Minimum order is ${PRICING.minQty} castings.`:"";
-    $("cmdNote").textContent=S.step===3?(S.sent?`Sent as ${S.qno}`:`Quote ${S.qno}`):(qtyMsg||(canNext()?"":CMD[S.step]));
+    $("cmdNote").textContent=S.step===3?(S.sent?`Sent as ${S.qno}`:S.qno):(qtyMsg||(canNext()?"":CMD[S.step]));
   }
   function show(n,scroll){
     S.step=Math.max(0,Math.min(3,n));
