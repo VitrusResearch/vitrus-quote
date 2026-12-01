@@ -21,15 +21,11 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0}
+html,body{margin:0;background:transparent}
 body{
-  background:
-    radial-gradient(1200px 500px at 15% -10%, rgba(24,98,109,.55), transparent 60%),
-    radial-gradient(900px 600px at 110% 20%, rgba(23,55,101,.7), transparent 60%),
-    radial-gradient(700px 400px at 50% 120%, rgba(117,141,171,.25), transparent 70%),
-    var(--navy);
+  background:transparent; /* the host page (Squarespace) shows through the iframe */
   color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:28px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:10px 14px;
   min-height:100%;
 }
 .disp{font-family:var(--display);font-stretch:62.5%}
@@ -159,6 +155,8 @@ textarea.tb{height:auto;min-height:74px;padding-top:6px;resize:vertical}
 .flabel{margin:0 0 4px;font-size:13px;font-weight:600;color:#1D2D44}
 .optsub{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
 .fine.quiet{font-size:11px;color:#6b7686;line-height:1.4}
+.rver{font-size:9.5px;letter-spacing:.06em;color:#8a94a3}
+.verline{text-align:right;font-size:10.5px;letter-spacing:.06em;color:#3a3f47;padding:4px 4px 0}
 .item .p small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
 .item.none{cursor:default;color:var(--muted);grid-template-columns:1fr;padding:12px}
 
@@ -476,7 +474,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
             </table>
             <p class="fine" id="qFine"></p>
             <p class="fine quiet">This is a non-binding estimate, not a quote or offer. Vitrus Research LLC isn't committed to these prices, lead times or shipping costs until it reviews your part and sends a written quote, which may differ.</p>
-            <p class="fine rfoot">Vitrus Research LLC · Indianapolis, IN<br>(270) 978-9824 · Inquire@VitrusResearch.com</p>
+            <p class="fine rfoot">Vitrus Research LLC · Indianapolis, IN<br>(270) 978-9824 · Inquire@VitrusResearch.com<br><span class="rver">Estimator v<span class="js-ver"></span></span></p>
           </div>
         </aside>
       </div>
@@ -504,6 +502,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
       <button type="button" class="btn" id="print" hidden>Print / Save PDF</button>
     </div>
   </div>
+  <div class="verline noprint">Estimator v<span class="js-ver"></span></div>
 </div>
 <script>
 /* Loader: the Vitrus reel's cast-logo close (pour, cure, wordmark, shine), driven by closeTick(t) for t in 0..4 s. */
@@ -573,7 +572,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"format":"vitrus-pricing-1","asOf":"2026-12-01","qtyBreaks":[1,10,25,50,100,250],"moldPolicy":"free","setupFee":0,"standardColorFee":0,"customColorFee":0,"minOrderTotal":0,"minQty":1,"quoteValidDays":30,"shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.5,"floorIn":0.5,"topIn":0.5},"master":{"fdm":{"fixed":[0,0,0,0,0,0],"perIn3":[0,0,0,0,0,0]},"sla":{"fixed":[0,0,0,0,0,0],"perIn3":[0,0,0,0,0,0]},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.25},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8074,0.7177,0.6459,0.5872,0.5383,0.4969],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9559,0.8497,0.7647,0.6952,0.6373,0.5883],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8454,0.7515,0.6763,0.6149,0.5636,0.5203],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.7294,0.6484,0.5836,0.5305,0.4863,0.4489],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[1.3438,1.1945,1.075,0.9773,0.8959,0.8269],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9212,0.8189,0.737,0.67,0.6141,0.5669],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.855,0.76,0.684,0.6218,0.57,0.5262],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0376,"perIn3":[1.4296,1.2708,1.1437,1.0397,0.9531,0.8798],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":50,"gateRecovery":0,"lbPerIn3":0.0397,"perIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":75,"gateRecovery":0,"lbPerIn3":0.0372,"perIn3":[0.0982,0.0873,0.0786,0.0714,0.0655,0.0604],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":300,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"perIn3":[25.8774,23.0022,20.7019,18.8199,17.2516,15.9246],"perPart":[0,0,0,0,0,0],"moldPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019],"moldSmoothPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019]}]}</script>
+<script type="application/json" id="pricing">{"version":"01.01.001","asOf":"2026-12-01","format":"vitrus-pricing-1","qtyBreaks":[1,10,25,50,100,250],"moldPolicy":"free","setupFee":0,"standardColorFee":0,"customColorFee":0,"minOrderTotal":0,"minQty":1,"quoteValidDays":30,"shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.5,"floorIn":0.5,"topIn":0.5},"master":{"fdm":{"fixed":[0,0,0,0,0,0],"perIn3":[0,0,0,0,0,0]},"sla":{"fixed":[0,0,0,0,0,0],"perIn3":[0,0,0,0,0,0]},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.25},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8074,0.7177,0.6459,0.5872,0.5383,0.4969],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9559,0.8497,0.7647,0.6952,0.6373,0.5883],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8454,0.7515,0.6763,0.6149,0.5636,0.5203],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.7294,0.6484,0.5836,0.5305,0.4863,0.4489],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[1.3438,1.1945,1.075,0.9773,0.8959,0.8269],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9212,0.8189,0.737,0.67,0.6141,0.5669],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.855,0.76,0.684,0.6218,0.57,0.5262],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0376,"perIn3":[1.4296,1.2708,1.1437,1.0397,0.9531,0.8798],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":50,"gateRecovery":0,"lbPerIn3":0.0397,"perIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":75,"gateRecovery":0,"lbPerIn3":0.0372,"perIn3":[0.0982,0.0873,0.0786,0.0714,0.0655,0.0604],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":300,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"perIn3":[25.8774,23.0022,20.7019,18.8199,17.2516,15.9246],"perPart":[0,0,0,0,0,0],"moldPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019],"moldSmoothPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019]}]}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -588,6 +587,7 @@ const CONFIG = {
 };
 const PRICING = JSON.parse(document.getElementById("pricing").textContent);
 const MATERIALS = PRICING.materials;
+const VERSION = PRICING.version || "01.01.001"; // MM.FF.PPP: major · features/layout · pricing (matches the worksheet export)
 const MOLD = PRICING.mold, GATING = PRICING.gating, SHIP = PRICING.shipping;
 const AS_OF = new Date(PRICING.asOf+"T12:00:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
 
@@ -1026,7 +1026,7 @@ const DYES = [
       `Mold rubber: ${num(mc.silIn3,1)} in3 per mold x ${mc.molds} (${q.m.moldLife} pulls each); mold sell ${usd(p.moldSell)} (${PRICING.moldPolicy})`,
       `Sprue + vents per casting: ${num(mc.gateIn3,3)} in3; charged material per casting ${num(p.chargeIn3Each,3)} in3${q.m.gateRecovery?` (${Math.round(q.m.gateRecovery*100)}% gate recovery)`:""}`,
       `Rates: ${p.breakQty}+ break, ${usd(p.rate,4)}/in3 + ${usd(p.perPart)}/part; material ${usd(p.matPrice)}, labor ${usd(p.laborPrice)}`,
-      `Price file: ${PRICING.asOf}`,
+      `Estimator version: ${VERSION} (price file ${PRICING.asOf})`,
       `Shipping: ${SHIPN[S.ship]} ${usd(p.ship)}, ${num(p.shipLb,2)} lb packed`].join("\n");
   }
   function quoteText(q){
@@ -1139,7 +1139,7 @@ const DYES = [
       _subject:`Vitrus ${S.qno}`, _template:"table", _captcha:"false",
       _autoresponse:`Thanks for your request. Your Vitrus Research estimate number is ${S.qno}, estimated at ${usd(q.total)}. This estimate isn't binding; we'll review your part and send a written quote with the final price.`,
       "Estimate number":S.qno, "Rights confirmed":"Yes, customer confirmed they own or may share the design (or an NDA is in place)", name:$("cName").value.trim(), email:em, company:$("cCompany").value.trim(), phone:$("cPhone").value.trim(),
-      "Ship to ZIP":S.ship==="pickup"?"Pickup":$("cZip").value.trim(), notes:$("cNotes").value.trim(), "Estimated total":usd(q.total),
+      "Ship to ZIP":S.ship==="pickup"?"Pickup":$("cZip").value.trim(), notes:$("cNotes").value.trim(), "Estimated total":usd(q.total), "Estimator version":VERSION,
       "Part file":plan.note, "Quote details":quoteText(q), "Shop numbers (not shown to customer)":backendText(q)};
     try{
       await postEstimate(fields,plan.send?plan.f:null);
@@ -1212,7 +1212,7 @@ const DYES = [
       <dt>Rate</dt><dd>${p.breakQty}+ break · ${usd(p.rate,4)}/in³ + ${usd(p.perPart)}/part</dd>
       <dt>Price (goods)</dt><dd>${usd(p.goods)}${p.minAdj>0.004?` incl. ${usd(p.minAdj)} minimum`:""}</dd>
       <dt>Ship weight</dt><dd>${num(p.shipLb,2)} lb · ground ${usd(p.shipOpts.ground)} · expedited ${usd(p.shipOpts.expedited)}</dd>
-      <dt>Price file</dt><dd>${esc(PRICING.asOf)}</dd>
+      <dt>Version</dt><dd>${esc(VERSION)} · price file ${esc(PRICING.asOf)}</dd>
       ${fl.length?`<dt>Follow up</dt><dd style="font-weight:400;color:#a4271a">${esc(fl.join(" · "))}</dd>`:""}`;
   }
   if(SHOP){
@@ -1248,6 +1248,8 @@ const DYES = [
     veilTargets().forEach(el=>el.inert=false); ov.classList.add("out");
     return new Promise(r=>setTimeout(()=>{cancelAnimationFrame(veilRaf);ov.hidden=true;ov.classList.remove("veil","out");S.busy=false;refresh();r();},260));
   }
+
+  document.querySelectorAll(".js-ver").forEach(el=>el.textContent=VERSION);
 
   // ---------- wizard ----------
   const CMD=["Upload an STL and confirm its size to continue.","Pick a material and color.","Looks right? Continue to your estimate.",""];
