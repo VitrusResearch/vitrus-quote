@@ -579,8 +579,9 @@ textarea.tb{border-radius:0}
           <div class="fc">
           <fieldset class="group">
             <legend>Quantity</legend>
-            <label class="field" style="max-width:340px"><span>How many castings?</span><select class="combo" id="qty4"></select></label>
-            <p class="fine" style="margin-top:6px">Change the quantity to see how the price per part drops at each break.</p>
+            <label class="field" style="max-width:220px"><span>How many castings?</span><input class="tb num" id="qty4" type="number" min="1" step="1" inputmode="numeric"></label>
+            <p class="fine" id="qty4Note" style="margin-top:6px"></p>
+            <div class="info" id="bigNote" hidden><span>This is an estimate only: orders of <span class="js-review"></span>+ castings are reviewed by our team before we send official pricing. Enterprise partners get better pricing on large or recurring orders. <a class="js-connect" href="#" target="_blank" rel="noopener">Tell us about your needs</a>.</span></div>
           </fieldset>
           <fieldset class="group">
             <legend>Before you send</legend>
@@ -625,10 +626,11 @@ textarea.tb{border-radius:0}
       <fieldset class="group"><legend>Shop view · only visible with #shop at the end of the address</legend>
         <div class="cols">
           <div><div class="view"><canvas id="cv3" aria-label="Part in its casting box with sprue and vents"></canvas><span class="hint">Drag to rotate · scroll to zoom</span></div>
-            <div class="legend"><span><i style="background:#4a7fb5"></i>Casting box</span><span><i style="background:#b9c3cf"></i>Part bounds</span><span><i style="background:#e07a1f"></i>Sprue</span><span><i style="background:#c0392b"></i>Vents</span></div></div>
+            <div class="legend"><span><i style="background:#4a7fb5"></i>Casting box</span><span><i style="background:#8fb3d9"></i>Parting plane</span><span><i style="background:#1f9d55"></i>Parting line</span><span><i style="background:#e07a1f"></i>Sprue</span><span><i style="background:#c0392b"></i>Vents</span></div></div>
           <div>
             <label class="field"><span>Part orientation in the mold</span>
-              <select class="combo" id="shopUp"><option value="auto">Auto (shortest side up)</option><option value="0">X up</option><option value="1">Y up</option><option value="2">Z up</option></select></label>
+              <select class="combo" id="shopUp"><option value="auto">Shortest side up</option><option value="pour">Pour-optimized</option><option value="0">X up</option><option value="1">Y up</option><option value="2">Z up</option></select></label>
+            <button type="button" class="btn def" id="shopPour" style="margin:2px 0 10px">Reorient to pour</button>
             <dl class="kv" id="shopKv"></dl>
           </div>
         </div>
@@ -716,7 +718,7 @@ textarea.tb{border-radius:0}
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"priceVersion":"003","asOf":"2026-12-02","format":"vitrus-pricing-1","qtyBreaks":[1,10,25,50,100,250],"moldPolicy":"built-in","setupFee":10,"standardColorFee":5,"customColorFee":35,"minOrderTotal":15,"minQty":3,"quoteValidDays":30,"shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":[12.5,11.1111,10,9.0909,8.3333,7.6923],"perIn3":[0.25,0.2222,0.2,0.1818,0.1667,0.1538]},"sla":{"fixed":[20,17.7778,16,14.5455,13.3333,12.3077],"perIn3":[1.025,0.9111,0.82,0.7455,0.6833,0.6308]},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.25},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8074,0.7177,0.6459,0.5872,0.5383,0.4969],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9559,0.8497,0.7647,0.6952,0.6373,0.5883],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.8454,0.7515,0.6763,0.6149,0.5636,0.5203],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.7294,0.6484,0.5836,0.5305,0.4863,0.4489],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[1.3438,1.1945,1.075,0.9773,0.8959,0.8269],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.9212,0.8189,0.737,0.67,0.6141,0.5669],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0379,"perIn3":[0.855,0.76,0.684,0.6218,0.57,0.5262],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":25,"gateRecovery":0,"lbPerIn3":0.0376,"perIn3":[1.4296,1.2708,1.1437,1.0397,0.9531,0.8798],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":50,"gateRecovery":0,"lbPerIn3":0.0397,"perIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":75,"gateRecovery":0,"lbPerIn3":0.0372,"perIn3":[0.0982,0.0873,0.0786,0.0714,0.0655,0.0604],"perPart":[0,0,0,0,0,0],"moldPerIn3":[0.8681,0.7716,0.6945,0.6313,0.5787,0.5342],"moldSmoothPerIn3":[1.3852,1.2313,1.1081,1.0074,0.9234,0.8524]},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":300,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"perIn3":[25.8774,23.0022,20.7019,18.8199,17.2516,15.9246],"perPart":[0,0,0,0,0,0],"moldPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019],"moldSmoothPerIn3":[1.4655,1.3027,1.1724,1.0658,0.977,0.9019]}],"version":"01.06.003"}</script>
+<script type="application/json" id="pricing">{"priceVersion":"002","asOf":"2026-12-03","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.35,"perIn3":0.127},"sla":{"fixed":10.16,"perIn3":0.5207},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":31.3563},{"in3":386.6399,"price":158.5849},{"in3":1933.1997,"price":623.9891}],"perIn3":0.4102,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":36.8173},{"in3":215.9158,"price":104.8512},{"in3":2159.1581,"price":891.2352}],"perIn3":0.4856,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":37.211},{"in3":414.2571,"price":177.9143},{"in3":2071.2854,"price":723.2523}],"perIn3":0.4295,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":31.6738},{"in3":414.2571,"price":153.5049},{"in3":2071.2854,"price":638.0353}],"perIn3":0.3706,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.2773}],"perIn3":0.6826,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":34.3535},{"in3":376.5973,"price":176.2379},{"in3":1933.1997,"price":695.4139}],"perIn3":0.468,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":36.4363},{"in3":426.8103,"price":185.3819},{"in3":2134.0516,"price":755.6627}],"perIn3":0.4343,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":36.8173}],"perIn3":0.7262,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0397,"pricing":"volume","packs":[],"perIn3":0.441,"laborPerPart":11.9274,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0499,"laborPerPart":23.8548,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.1457,"laborPerPart":59.6371,"moldPerIn3":0.7445,"moldSmoothPerIn3":0.7445}],"version":"01.09.002"}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -928,32 +930,184 @@ const DYES = [
   }
   function partDims(){const b=partBox(); if(!b) return [0,0,0]; const s=inPerUnit(); return [0,1,2].map(i=>(b.mx[i]-b.mn[i])*s);}
 
-  // ---------- backend: casting box, silicone, sprue and vents (never shown to customers) ----------
-  const AX="XYZ";
-  function upAxis(){const d=partDims(); if(S.up!=="auto") return +S.up; return d.indexOf(Math.min(...d));} // shortest side up = shortest pour
+  // ---------- mold design: orientation, air pockets, vents, sprue, parting line (gravity casting) ----------
+  /* A simplified copy of the part (corners welded onto a grid, at most ~8k corners) drives the mold design.
+     Air traps: with the part in the mold, resin rises from the bottom and air collects at every local high point
+     of the cavity. Processing corners from the top down (a "flood" from above), each local high point that is a
+     separate peak deeper than POCKET_IN is an air pocket that needs its own vent; the highest point gets the sprue. */
+  const AX="XYZ", POCKET_IN=0.04, FLAT_COS=Math.cos(12*Math.PI/180);
+  let MESH=null, DESIGNS=new Map();
+  const geomKey=()=>stl?`${stl.name}|${stl.T}|${stl.sel}|${$("units").value}`:"";
+  function meshBase(){
+    const key=geomKey(); if(MESH&&MESH.key===key) return MESH;
+    DESIGNS=new Map();
+    // internal voids (inside-out shells) can't trap pour air and need no sprue: design from the solid shells only
+    const keep=keepTris().filter(t=>!stl.bodies||!stl.bodies[stl.comp[t]]||stl.bodies[stl.comp[t]].signed>0), P=stl.P, s=inPerUnit();
+    let mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity];
+    for(const t of keep) for(let k=0;k<9;k++){const c=k%3,v=P[t*9+k]*s;if(v<mn[c])mn[c]=v;if(v>mx[c])mx[c]=v;}
+    const diag=Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])||1;
+    let h=keep.length<16000?diag/2000:diag/150, m;
+    for(let it=0;it<12;it++){m=weld(keep,P,s,h); if(m.V.length/3<=8000) break; h*=1.6;}
+    // adjacency (CSR), face normals and areas
+    const n=m.V.length/3, deg=new Int32Array(n+1), F=m.F, nf=F.length/3;
+    const edges=new Set(); const addE=(x,y)=>{const k=x<y?x*n+y:y*n+x; if(!edges.has(k)){edges.add(k);deg[x]++;deg[y]++;}};
+    for(let f=0;f<nf;f++){addE(F[f*3],F[f*3+1]);addE(F[f*3+1],F[f*3+2]);addE(F[f*3+2],F[f*3]);}
+    const off=new Int32Array(n+1); for(let i=0;i<n;i++) off[i+1]=off[i]+deg[i];
+    const nb=new Int32Array(off[n]), fill=off.slice(0,n);
+    edges.forEach(k=>{const x=Math.floor(k/n),y=k-x*n;nb[fill[x]++]=y;nb[fill[y]++]=x;});
+    const FN=new Float64Array(nf*3), FA=new Float64Array(nf); let area=0;
+    for(let f=0;f<nf;f++){const A=F[f*3]*3,B=F[f*3+1]*3,C=F[f*3+2]*3,V=m.V;
+      const ux=V[B]-V[A],uy=V[B+1]-V[A+1],uz=V[B+2]-V[A+2],vx=V[C]-V[A],vy=V[C+1]-V[A+1],vz=V[C+2]-V[A+2];
+      const cx=uy*vz-uz*vy,cy=uz*vx-ux*vz,cz=ux*vy-uy*vx,l=Math.hypot(cx,cy,cz)||1;
+      FN[f*3]=cx/l;FN[f*3+1]=cy/l;FN[f*3+2]=cz/l;FA[f]=l/2;area+=l/2;}
+    MESH={key,V:m.V,F,n,nf,off,nb,FN,FA,area,diag};
+    return MESH;
+  }
+  function weld(keep,P,s,h){ // corners onto a grid of h inches, averaged
+    const map=new Map(),V=[],cnt=[],F=[];
+    const id=(x,y,z)=>{const k=Math.round(x/h)+","+Math.round(y/h)+","+Math.round(z/h);let i=map.get(k);
+      if(i===undefined){i=cnt.length;map.set(k,i);V.push(0,0,0);cnt.push(0);} V[i*3]+=x;V[i*3+1]+=y;V[i*3+2]+=z;cnt[i]++;return i;};
+    for(const t of keep){const o=t*9,a=id(P[o]*s,P[o+1]*s,P[o+2]*s),b=id(P[o+3]*s,P[o+4]*s,P[o+5]*s),c=id(P[o+6]*s,P[o+7]*s,P[o+8]*s);
+      if(a!==b&&b!==c&&a!==c) F.push(a,b,c);}
+    for(let i=0;i<cnt.length;i++){V[i*3]/=cnt[i];V[i*3+1]/=cnt[i];V[i*3+2]/=cnt[i];}
+    return {V,F};
+  }
+  // air pockets for "up" direction u: peaks found by flooding from the top (persistence)
+  function pockets(M,u){
+    const n=M.n,V=M.V,H=new Float64Array(n);
+    for(let i=0;i<n;i++) H[i]=V[i*3]*u[0]+V[i*3+1]*u[1]+V[i*3+2]*u[2];
+    const order=Array.from({length:n},(_,i)=>i).sort((x,y)=>H[y]-H[x]);
+    const par=new Int32Array(n).fill(-1), peak=new Int32Array(n);
+    const find=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};
+    const out=[];
+    for(const i of order){
+      let root=-1;
+      for(let k=M.off[i];k<M.off[i+1];k++){const j=M.nb[k]; if(par[j]<0) continue; const r=find(j);
+        if(root<0){root=r;continue;} if(r===root) continue;
+        const [hi,lo]=H[peak[r]]>H[peak[root]]?[r,root]:[root,r];
+        const depth=H[peak[lo]]-H[i]; if(depth>POCKET_IN) out.push({v:peak[lo],depth});
+        par[lo]=hi; root=hi;}
+      if(root<0){par[i]=i;peak[i]=i;} else par[i]=root;
+    }
+    // every surviving peak (one per separate body) is a top: the highest gets the sprue, others vent
+    const tops=[]; for(let i=0;i<n;i++) if(par[i]===i) tops.push(peak[i]);
+    tops.sort((x,y)=>H[y]-H[x]);
+    return {H,top:tops[0],pockets:out.concat(tops.slice(1).map(v=>({v,depth:Infinity})))};
+  }
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit=v=>{const l=Math.hypot(...v)||1;return [v[0]/l,v[1]/l,v[2]/l];};
+  function frameFor(u){const t=Math.abs(u[2])<0.9?[0,0,1]:[1,0,0];const x=unit(cross(t,u));return {x,y:cross(u,x),z:u};}
+  // footprint: rotate in the horizontal plane to the smallest box; parting direction: the side with the largest silhouette
+  function layout(M,u){
+    const f=frameFor(u), V=M.V, n=M.n; let best=null;
+    for(let k=0;k<36;k++){const a=k/36*Math.PI, ca=Math.cos(a), sa=Math.sin(a);
+      const ex=[f.x[0]*ca+f.y[0]*sa,f.x[1]*ca+f.y[1]*sa,f.x[2]*ca+f.y[2]*sa], ey=cross(u,ex);
+      let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+      for(let i=0;i<n;i++){const p=[V[i*3],V[i*3+1],V[i*3+2]],X=dot(p,ex),Y=dot(p,ey);if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}
+      const ar=(x1-x0)*(y1-y0); if(!best||ar<best.ar-1e-9) best={ar,ex,ey,dx:x1-x0,dy:y1-y0};}
+    let z0=Infinity,z1=-Infinity; for(let i=0;i<n;i++){const h=V[i*3]*u[0]+V[i*3+1]*u[1]+V[i*3+2]*u[2];if(h<z0)z0=h;if(h>z1)z1=h;}
+    return {...best,dz:z1-z0,z0};
+  }
+  function partingDir(M,u,L){
+    let best=null;
+    for(let k=0;k<36;k++){const a=k/36*Math.PI, d=[L.ex[0]*Math.cos(a)+L.ey[0]*Math.sin(a),L.ex[1]*Math.cos(a)+L.ey[1]*Math.sin(a),L.ex[2]*Math.cos(a)+L.ey[2]*Math.sin(a)];
+      let s=0; for(let f=0;f<M.nf;f++) s+=Math.abs(M.FN[f*3]*d[0]+M.FN[f*3+1]*d[1]+M.FN[f*3+2]*d[2])*M.FA[f];
+      if(!best||s>best.s) best={s,d};}
+    return best.d;
+  }
+  function flatCeiling(M,u){let a=0;for(let f=0;f<M.nf;f++) if(M.FN[f*3]*u[0]+M.FN[f*3+1]*u[1]+M.FN[f*3+2]*u[2]>FLAT_COS) a+=M.FA[f];return a/(M.area||1);}
+  function scoreUp(M,u,minVol){
+    const pk=pockets(M,u), L=layout(M,u), vol=(L.dx+2*MOLD.wallIn)*(L.dy+2*MOLD.wallIn)*(L.dz+MOLD.floorIn+MOLD.topIn);
+    const ceil=flatCeiling(M,u);
+    return {u,pk,L,vol,ceil,score:pk.pockets.length+3*ceil+(minVol?1.5*(vol/minVol-1):0)};
+  }
+  // "Reorient to pour": search ~170 directions for the fewest air pockets and flat ceilings, then the least rubber
+  function pourOptimized(M){
+    const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], N=160, g=Math.PI*(3-Math.sqrt(5));
+    for(let i=0;i<N;i++){const y=1-2*(i+0.5)/N, r=Math.sqrt(1-y*y);dirs.push([Math.cos(g*i)*r,y,Math.sin(g*i)*r]);}
+    const first=dirs.map(u=>scoreUp(M,u,0)), minVol=Math.min(...first.map(s=>s.vol));
+    first.forEach(s=>s.score=s.pk.pockets.length+3*s.ceil+1.5*(s.vol/minVol-1));
+    first.sort((a,b)=>a.score-b.score);
+    return first[0].u;
+  }
+  function upVector(M){
+    if(S.up==="pour"){if(!M.pour) M.pour=pourOptimized(M); return M.pour;}
+    let ax;
+    if(S.up==="auto"){const d=partDims(); ax=d.indexOf(Math.min(...d));} else ax=+S.up;
+    const u=[0,0,0]; u[ax]=1; return u;
+  }
+  function design(){
+    const M=meshBase(), u=upVector(M), key=u.map(x=>x.toFixed(4)).join(",");
+    if(DESIGNS.has(key)) return DESIGNS.get(key);
+    const sc=scoreUp(M,u,0), L=sc.L, d=partingDir(M,u,L);
+    // mold frame: x,y = footprint box axes, z = up; part bottom at z=0, footprint centered
+    const V=M.V, toMold=p=>{const X=dot(p,L.ex),Y=dot(p,L.ey),Z=dot(p,u);return [X,Y,Z];};
+    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+    for(let i=0;i<M.n;i++){const q=toMold([V[i*3],V[i*3+1],V[i*3+2]]);if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];}
+    const cx=(x0+x1)/2, cy=(y0+y1)/2, z0=L.z0;
+    const at=i=>{const q=toMold([V[i*3],V[i*3+1],V[i*3+2]]);return [q[0]-cx,q[1]-cy,q[2]-z0];};
+    const sprue=at(sc.pk.top), vents=sc.pk.pockets.map(p=>({p:at(p.v),depth:p.depth}));
+    // the worksheet's vent count is the minimum: add vents at the high points farthest from the sprue and other vents
+    if(vents.length<GATING.vents){
+      const H=sc.pk.H, topH=H[sc.pk.top], band=[]; for(let i=0;i<M.n;i++) if(H[i]>=topH-Math.max(0.02,0.12*L.dz)) band.push(at(i));
+      const taken=[sprue,...vents.map(v=>v.p)], dmin=q=>Math.min(...taken.map(c=>Math.hypot(q[0]-c[0],q[1]-c[1])));
+      while(vents.length<GATING.vents&&band.length){const v=band.reduce((A,B)=>dmin(B)>dmin(A)?B:A,band[0]); if(dmin(v)<1e-6) break; taken.push(v); vents.push({p:v,depth:0,extra:true});}
+    }
+    // parting line: edges where the faces switch from one mold half to the other
+    const side=new Int8Array(M.nf); for(let f=0;f<M.nf;f++){const s=M.FN[f*3]*d[0]+M.FN[f*3+1]*d[1]+M.FN[f*3+2]*d[2];side[f]=s>0.02?1:s<-0.02?-1:0;}
+    const em=new Map(), part=[];
+    for(let f=0;f<M.nf;f++) for(let k=0;k<3;k++){const a=M.F[f*3+k],b=M.F[f*3+(k+1)%3],key2=a<b?a*M.n+b:b*M.n+a;
+      const o=em.get(key2); if(o===undefined) em.set(key2,f); else if(side[o]*side[f]<0) part.push(at(a),at(b));}
+    const dm=[dot(d,L.ex),dot(d,L.ey),0];
+    const tilt=Math.acos(Math.max(-1,Math.min(1,Math.max(Math.abs(u[0]),Math.abs(u[1]),Math.abs(u[2])))))*180/Math.PI;
+    const r={u,L,dims:[L.dx,L.dy,L.dz],sprue,vents,parting:part,partingDir:dm,ceil:sc.ceil,tilt,toMold:(x,y,z)=>{const q=toMold([x,y,z]);return [q[0]-cx,q[1]-cy,q[2]-z0];}};
+    DESIGNS.set(key,r); return r;
+  }
   function moldCalc(qty,m){
-    const d=partDims(), up=upAxis(), h=[0,1,2].filter(i=>i!==up);
-    const box={x:d[h[0]]+2*MOLD.wallIn, y:d[h[1]]+2*MOLD.wallIn, z:d[up]+MOLD.floorIn+MOLD.topIn};
-    const boxIn3=box.x*box.y*box.z, partIn3=partCc()/CC_PER_IN3;
+    const D=design(), d=D.dims, H=d[2];
+    const box={x:d[0]+2*MOLD.wallIn, y:d[1]+2*MOLD.wallIn, z:H+MOLD.floorIn+MOLD.topIn};
+    const boxIn3=box.x*box.y*box.z, partIn3=partCc()/CC_PER_IN3, zt=H+MOLD.topIn;
     const a=x=>Math.PI*x*x/4;
-    const sprueInMold=a(GATING.sprueDiaIn)*MOLD.topIn, ventsInMold=GATING.vents*a(GATING.ventDiaIn)*MOLD.topIn;
-    const sprueIn3=a(GATING.sprueDiaIn)*(MOLD.topIn+GATING.sprueExtraIn), ventIn3=GATING.vents*a(GATING.ventDiaIn)*(MOLD.topIn+GATING.ventExtraIn);
+    // sprue from the top point up through the mold and the pour cup; one vent per air pocket, up through the mold
+    const sprueInMold=a(GATING.sprueDiaIn)*(zt-D.sprue[2]), sprueIn3=sprueInMold+a(GATING.sprueDiaIn)*GATING.sprueExtraIn;
+    const ventLen=D.vents.reduce((s,v)=>s+(zt-v.p[2]),0), ventsInMold=a(GATING.ventDiaIn)*ventLen;
+    const ventIn3=ventsInMold+D.vents.length*a(GATING.ventDiaIn)*GATING.ventExtraIn;
     const silIn3=Math.max(0,boxIn3-partIn3-sprueInMold-ventsInMold);
     const molds=Math.max(1,Math.ceil(qty/Math.max(1,(m||matById(S.mat)).moldLife||25)));
-    return {d,up,h,box,boxIn3,partIn3,sprueIn3,ventIn3,gateIn3:sprueIn3+ventIn3,silIn3,molds};
+    return {d,box,boxIn3,partIn3,sprueIn3,ventIn3,gateIn3:sprueIn3+ventIn3,silIn3,molds,vents:D.vents.length,design:D};
   }
 
   // ---------- pricing: sell rates from the price file, by quantity break ----------
-  function brk(qty){let b=0;PRICING.qtyBreaks.forEach((q,i)=>{if(qty>=q) b=i;});return b;}
-  function price(m,shipMode,srf){
-    const qty=Math.max(1,S.qty||1), mc=moldCalc(qty,m), b=brk(qty), rate=m.perIn3[b], perPart=m.perPart[b]||0;
-    const chargeIn3Each=mc.partIn3+mc.gateIn3*(1-(m.gateRecovery||0));
-    const matPrice=chargeIn3Each*rate*qty, laborPrice=perPart*qty;
-    // tooling: an FDM master + standard mold rubber, or for a smooth surface an SLA master + smooth (tin-cure) rubber
-    const MS=PRICING.master||{fdm:{fixed:[],perIn3:[]},sla:{fixed:[],perIn3:[]},smoothChargeWhenFree:true};
-    const mst=k=>(MS[k].fixed[b]||0)+(MS[k].perIn3[b]||0)*mc.partIn3;
-    const toolStd=mst("fdm")+mc.silIn3*mc.molds*(m.moldPerIn3[b]||0);
-    const toolSmooth=mst("sla")+mc.silIn3*mc.molds*((m.moldSmoothPerIn3||m.moldPerIn3)[b]||0);
+  /* ---------- pricing: the floor, with markup already in every rate (price file v2) ----------
+     resin   = cheapest set of packs that holds the whole order (urethanes); pewter, plaster, silicone parts by volume
+     molds   = every mold poured (one per moldLife parts), rubber by volume; plus the master
+     labor   = pour/cure time per part at the hourly rate
+     No quantity discounts: the per-part price falls only because packs and molds are shared. */
+  function cover(need,packs){
+    if(!packs||!packs.length) return {price:0,in3:0,list:[]};
+    const ps=packs.map((p,i)=>({...p,i})).sort((x,y)=>y.in3-x.in3); let best=null;
+    const go=(i,left,price,list)=>{
+      if(best&&price>=best.price) return;
+      if(left<=1e-9){best={price,list:list.slice()};return;}
+      if(i>=ps.length) return;
+      const p=ps[i], max=Math.ceil(left/p.in3);
+      for(let n=max;n>=0;n--){if(n) list.push([p,n]);go(i+1,left-n*p.in3,price+n*p.price,list);if(n) list.pop();}
+    };
+    go(0,need,0,[]);
+    return {price:best.price,in3:best.list.reduce((s,[p,n])=>s+p.in3*n,0),list:best.list};
+  }
+  function price(m,shipMode,srf,qOverride){
+    const qty=Math.max(1,qOverride||S.qty||1), mc=moldCalc(qty,m);
+    const chargeIn3Each=mc.partIn3+mc.gateIn3*(1-(m.gateRecovery||0)), need=chargeIn3Each*qty;
+    const pack=m.pricing==="pack", cv=pack?cover(need,m.packs):null;
+    const matPrice=pack?cv.price:need*(m.perIn3||0), laborPrice=(m.laborPerPart||0)*qty;
+    // capacity of what's already paid for: castings the packs hold, and castings the molds allow
+    const packCap=pack?Math.floor(cv.in3/chargeIn3Each):Infinity, moldCap=mc.molds*m.moldLife;
+    // tooling: an FDM master + platinum rubber, or for a smooth surface an SLA master + tin-cure rubber
+    const MS=PRICING.master||{fdm:{fixed:0,perIn3:0},sla:{fixed:0,perIn3:0},smoothChargeWhenFree:true};
+    const mst=k=>(MS[k].fixed||0)+(MS[k].perIn3||0)*mc.partIn3;
+    const toolStd=mst("fdm")+mc.silIn3*mc.molds*(m.moldPerIn3||0);
+    const toolSmooth=mst("sla")+mc.silIn3*mc.molds*(m.moldSmoothPerIn3||m.moldPerIn3||0);
     const smoothExtra=Math.max(0,toolSmooth-toolStd), smooth=(srf||S.surface)==="smooth", pol=PRICING.moldPolicy;
     const moldSell=smooth?toolSmooth:toolStd;
     const upCharge=smooth&&!(pol==="free"&&!MS.smoothChargeWhenFree)?smoothExtra:0;
@@ -963,14 +1117,13 @@ const DYES = [
     const colorPrice=!colorable?0:S.cmode==="dye"?PRICING.standardColorFee:S.cmode==="custom"?PRICING.customColorFee:0;
     const setupPrice=PRICING.setupFee||0;
     const sub=castPrice+setupPrice+colorPrice+moldPrice+surfacePrice, minAdj=Math.max(0,(PRICING.minOrderTotal||0)-sub), goods=sub+minAdj;
-    // shipping on the finished parts only plus packaging, at estimate
     const shipLb=mc.partIn3*m.lbPerIn3*qty*(1+SHIP.packagingPct/100), groundRaw=SHIP.groundBase+SHIP.groundPerLb*shipLb;
     const ground=(SHIP.freeGroundOver>0&&goods>=SHIP.freeGroundOver)?0:groundRaw;
     const shipOpts={pickup:0,ground,expedited:groundRaw*SHIP.expeditedFactor};
     const ship=shipMode?shipOpts[shipMode]||0:0;
-    return {qty,mc,b,breakQty:PRICING.qtyBreaks[b],rate,perPart,chargeIn3Each,matPrice,laborPrice,moldSell,castPrice,unit,setupPrice,colorPrice,moldPrice,
+    return {qty,mc,need,chargeIn3Each,pack,cv,matPrice,laborPrice,packCap,moldCap,cap:Math.min(packCap,moldCap),moldSell,castPrice,unit,setupPrice,colorPrice,moldPrice,
       sub,minAdj,goods,shipLb,shipOpts,ship,total:goods+ship,colorable,smooth,smoothExtra,upCharge,surfacePrice,toolStd,toolSmooth,
-      nextBreak:PRICING.qtyBreaks[b+1]||0};
+      large:qty>=(PRICING.reviewOver||Infinity)};
   }
   const matById=id=>MATERIALS.find(m=>m.pn===id)||MATERIALS[0];
 
@@ -995,7 +1148,7 @@ const DYES = [
     if(Math.max(...d)<0.15) notes.push(["warn","This looks very small. If the part is bigger than shown, the file is probably in different units; change the units above."]);
     $("meshNote").innerHTML=notes.map(([c,t])=>`<div class="info ${c}">${esc(t)}</div>`).join("");
   }
-  function geomChanged(){GEO=buildGeo(); SHOPGEO=null; v1.draw(); v2.draw(); if(SHOP) v3.draw();}
+  function geomChanged(){GEO=buildGeo(); SHOPGEO=null; MESH=null; v1.draw(); v2.draw(); if(SHOP) v3.draw();}
   function readFile(f){
     if(!f) return;
     if(!/\.stl$/i.test(f.name)){$("dropTitle").textContent="That isn't an STL file";$("dropSub").textContent="Export your part as .stl and try again";return;}
@@ -1072,7 +1225,7 @@ const DYES = [
       <dt>Process</dt><dd>${esc(m.process)} casting</dd><dt>Hardness</dt><dd>${esc(m.hard)}</dd>
       <dt>Use</dt><dd>${m.outdoor?"Indoors or outdoors":"Indoors"} · ${m.heat?`up to ${m.heat} °F`:"room temperature"}</dd>
       <dt>Good for</dt><dd style="font-weight:400">${esc(m.good)}</dd>
-      ${p?`<dt>Per casting</dt><dd>${usd(p.unit)}${p.nextBreak?` <span style="font-weight:400;color:#18626D">· lower at ${p.nextBreak}+</span>`:""}</dd>`:""}`;
+      ${p?`<dt>Per casting</dt><dd>${usd(p.unit)} <span style="font-weight:400;color:#4d5d74">at ${p.qty}</span></dd>`:""}`;
     const fixed=!(m.dye&&m.base!=="black");
     $("blackNote").hidden=!fixed;
     $("blackNote").textContent=m.base==="metal"?"Metal parts come in their natural finish, polished or brushed. No dyes.":m.base==="black"?"This material is black, so it's cast in its natural color.":"This material is cast in its natural color.";
@@ -1144,7 +1297,7 @@ const DYES = [
   }
   function quoteData(){
     const m=matById(S.mat), p=price(m,S.ship), c=colorInfo(m), now=new Date(), until=new Date(now.getTime()+(PRICING.quoteValidDays||30)*864e5);
-    const lines=[{item:`${m.label} casting`,sub:`${m.pn} · ${m.hard}${p.breakQty>1?` · ${p.breakQty}+ pricing`:""}`,qty:p.qty,each:p.unit,amt:p.castPrice}];
+    const lines=[{item:`${m.label} casting`,sub:`${m.pn} · ${m.hard} · material, molds and pour time`,qty:p.qty,each:p.unit,amt:p.castPrice}];
     const ml={item:"Master and silicone production molds",sub:`${p.mc.molds} mold${p.mc.molds>1?"s":""} made for your part${p.smooth?", smooth surface":""}`,qty:p.mc.molds};
     lines.push(PRICING.moldPolicy==="line"?{...ml,each:p.moldPrice/p.mc.molds,amt:p.moldPrice}:{...ml,each:0,amt:0,incl:true});
     if(p.surfacePrice>0.004) lines.push({item:"Smooth surface tooling",sub:"Polished master and premium mold rubber, no layer lines",qty:1,each:p.surfacePrice,amt:p.surfacePrice});
@@ -1156,13 +1309,20 @@ const DYES = [
     return {m,p,c,now,until,lines,total:p.total};
   }
   const cell=(l,v)=>l.incl?"Included":l.tbd?"After proof":l.free?"Free":usd(v);
+  // step 4 quantity: any number (minimum applies), with the price per part and the next break shown
   function renderQty4(){
-    const m=matById(S.mat), keep=S.qty;
-    const qs=[...new Set([...PRICING.qtyBreaks.filter(q=>q>=PRICING.minQty),PRICING.minQty,keep])].sort((x,y)=>x-y);
-    $("qty4").innerHTML=qs.map(q=>{S.qty=q;const p=price(m);return `<option value="${q}"${q===keep?" selected":""}>${q} castings · ${usd(p.unit)} each</option>`;}).join("");
-    S.qty=keep;
+    const m=matById(S.mat), p=price(m), b=$("qty4");
+    b.min=PRICING.minQty; if(document.activeElement!==b) b.value=S.qty;
+    let msg=`${usd(p.unit)} each at ${S.qty}.`;
+    if(isFinite(p.cap)&&p.cap>S.qty&&!p.large){const n=price(m,null,null,p.cap);msg+=` The material and molds for this order cover up to ${p.cap} castings: ${usd(n.unit)} each at ${p.cap}.`;}
+    $("qty4Note").textContent=msg;
+    $("bigNote").hidden=!p.large;
   }
-  $("qty4").addEventListener("change",()=>{S.qty=+$("qty4").value;$("qty").value=S.qty;renderQty4();renderQuote();refresh();});
+  const setQty4=final=>{const v=Math.round(+$("qty4").value||0);
+    if(v>=PRICING.minQty){S.qty=v;$("qty").value=v;renderQuote();refresh();}
+    else if(final){$("qty4").value=S.qty;$("qty4Note").textContent=`The minimum order is ${PRICING.minQty} castings.`;}};
+  $("qty4").addEventListener("input",()=>setQty4(false));
+  $("qty4").addEventListener("change",()=>setQty4(true));
   function renderQuote(){
     if(!stl) return;
     renderQty4();
@@ -1191,11 +1351,11 @@ const DYES = [
     const p=q.p, mc=p.mc, fl=flags(q.m);
     return [...(fl.length?["FOLLOW UP: "+fl.join(" | ")]:[]),
       `Surface: ${p.smooth?"SMOOTH: SLA master, tin-cure smooth mold rubber":"standard: FDM master, standard mold rubber"}; tooling sell ${usd(p.moldSell)}${p.smooth?` (smooth extra ${usd(p.smoothExtra)}, charged ${usd(p.upCharge)})`:""}`,
-      `Orientation: ${AX[mc.up]} up (${S.up==="auto"?"auto, shortest side up":"set in shop view"})`,
+      `Orientation: ${S.up==="pour"?`pour-optimized (tilt ${num(mc.design.tilt,0)} deg)`:S.up==="auto"?"shortest side up":AX[+S.up]+" up"}; ${mc.vents} vent(s) for air pockets`,
       `Casting box: ${num(mc.box.x,2)} x ${num(mc.box.y,2)} x ${num(mc.box.z,2)} in (${num(mc.boxIn3,1)} in3)`,
       `Mold rubber: ${num(mc.silIn3,1)} in3 per mold x ${mc.molds} (${q.m.moldLife} pulls each); mold sell ${usd(p.moldSell)} (${PRICING.moldPolicy})`,
       `Sprue + vents per casting: ${num(mc.gateIn3,3)} in3; charged material per casting ${num(p.chargeIn3Each,3)} in3${q.m.gateRecovery?` (${Math.round(q.m.gateRecovery*100)}% gate recovery)`:""}`,
-      `Rates: ${p.breakQty}+ break, ${usd(p.rate,4)}/in3 + ${usd(p.perPart)}/part; material ${usd(p.matPrice)}, labor ${usd(p.laborPrice)}`,
+      `Floor: resin ${p.pack?p.cv.list.map(([k,n])=>`${n} x ${num(k.in3,0)} in3 pack`).join(' + '):'by volume'} (${num(p.need,1)} in3 needed) ${usd(p.matPrice)}; pour/cure ${usd(p.laborPrice)}; covers up to ${isFinite(p.cap)?p.cap:'-'} castings${p.large?' | LARGE ORDER: review before quoting':''}`,
       `Estimator version: ${VERSION} (price file ${PRICING.asOf})`,
       `Shipping: ${SHIPN[S.ship]} ${usd(p.ship)}, ${num(p.shipLb,2)} lb packed`].join("\n");
   }
@@ -1405,36 +1565,21 @@ const DYES = [
   }
   function buildShop(){
     if(!stl) return null;
-    const mc=moldCalc(Math.max(1,S.qty||1)), s=inPerUnit(), b=partBox(), up=mc.up, h=mc.h;
-    const cx=(b.mn[h[0]]+b.mx[h[0]])/2, cy=(b.mn[h[1]]+b.mx[h[1]])/2, z0=b.mn[up];
-    const map=(x,y,z)=>{const v=[x,y,z];return [(v[h[0]]-cx)*s,(v[h[1]]-cy)*s,(v[up]-z0)*s];};
-    const H=mc.d[up], bx=mc.box.x/2, by=mc.box.y/2, zb=-MOLD.floorIn, zt=H+MOLD.topIn, ztop=zt+GATING.sprueExtraIn;
+    const mc=moldCalc(Math.max(1,S.qty||1)), D=mc.design, s=inPerUnit(), H=D.dims[2];
+    const map=(x,y,z)=>D.toMold(x*s,y*s,z*s);
+    const bx=mc.box.x/2, by=mc.box.y/2, zb=-MOLD.floorIn, zt=H+MOLD.topIn, ztop=zt+GATING.sprueExtraIn;
     const center=[0,0,(zb+ztop)/2], R=Math.hypot(mc.box.x,mc.box.y,ztop-zb)/2||1;
     const keep=keepTris(), tri={D:triBuffer(stl.P,stl.T,keep,map,center,R),n:keep.length*3};
-    const toBuf=pts=>{const D=new Float32Array(pts.length*6);pts.forEach((p,i)=>{D[i*6]=(p[0]-center[0])/R;D[i*6+1]=(p[1]-center[1])/R;D[i*6+2]=(p[2]-center[2])/R;D[i*6+5]=1;});return D;};
+    const toBuf=pts=>{const B=new Float32Array(pts.length*6);pts.forEach((p,i)=>{B[i*6]=(p[0]-center[0])/R;B[i*6+1]=(p[1]-center[1])/R;B[i*6+2]=(p[2]-center[2])/R;B[i*6+5]=1;});return B;};
     const c=[[-bx,-by],[bx,-by],[bx,by],[-bx,by]], boxL=[];
     for(let i=0;i<4;i++){const a=c[i],n=c[(i+1)%4];boxL.push([a[0],a[1],zb],[n[0],n[1],zb],[a[0],a[1],zt],[n[0],n[1],zt],[a[0],a[1],zb],[a[0],a[1],zt]);}
-    const part=[]; const pb=[[-mc.d[h[0]]/2,-mc.d[h[1]]/2],[mc.d[h[0]]/2,-mc.d[h[1]]/2],[mc.d[h[0]]/2,mc.d[h[1]]/2],[-mc.d[h[0]]/2,mc.d[h[1]]/2]];
-    for(let i=0;i<4;i++){const a=pb[i],n=pb[(i+1)%4];part.push([a[0],a[1],0],[n[0],n[1],0],[a[0],a[1],H],[n[0],n[1],H],[a[0],a[1],0],[a[0],a[1],H]);}
-    // sprue on the part's high point nearest the middle; vents on the high points farthest from it (air collects there)
-    const pts=[], step=Math.max(1,Math.floor(keep.length/20000));
-    for(let j=0;j<keep.length;j+=step){const o=keep[j]*9; for(let k=0;k<3;k++) pts.push(map(stl.P[o+k*3],stl.P[o+k*3+1],stl.P[o+k*3+2]));}
-    const top=Math.max(...pts.map(p=>p[2])), band=pts.filter(p=>p[2]>=top-Math.max(0.02,0.12*H));
-    let sp=band.reduce((a,p)=>Math.hypot(p[0],p[1])<Math.hypot(a[0],a[1])?p:a,band[0]||[0,0,H]);
-    // a flat top that covers the middle: put the sprue in the middle
-    const lim=top-Math.max(0.02,0.12*H);
-    for(let j=0;j<keep.length;j++){const o=keep[j]*9, v=[0,1,2].map(k=>map(stl.P[o+k*3],stl.P[o+k*3+1],stl.P[o+k*3+2]));
-      if(v.some(q=>q[2]<lim)) continue;
-      const d=(a,b2,c2)=>(a[0]-c2[0])*(b2[1]-c2[1])-(b2[0]-c2[0])*(a[1]-c2[1]), O=[0,0];
-      const s1=d(O,v[0],v[1]),s2=d(O,v[1],v[2]),s3=d(O,v[2],v[0]);
-      if((s1>=0&&s2>=0&&s3>=0)||(s1<=0&&s2<=0&&s3<=0)){sp=[0,0,Math.max(v[0][2],v[1][2],v[2][2])];break;}}
-    const sprue=circle(sp[0],sp[1],sp[2],ztop,GATING.sprueDiaIn/2,18);
-    const vents=[], chosen=[sp];
-    for(let i=0;i<GATING.vents;i++){
-      const v=band.reduce((a,p)=>{const dmin=q=>Math.min(...chosen.map(c=>Math.hypot(q[0]-c[0],q[1]-c[1])));return dmin(p)>dmin(a)?p:a;},band[0]||sp);
-      chosen.push(v); vents.push(...circle(v[0],v[1],v[2],zt+GATING.ventExtraIn,GATING.ventDiaIn/2,12));
-    }
-    return {tri,lines:[{D:toBuf(boxL),col:"#4a7fb5"},{D:toBuf(part),col:"#b9c3cf"},{D:toBuf(sprue),col:"#e07a1f"},{D:toBuf(vents),col:"#c0392b"}],ver:Math.random(),mc};
+    // the parting plane: where the two halves split, drawn as a rectangle through the box (perpendicular to the pull direction)
+    const pd=D.partingDir, pl=Math.hypot(pd[0],pd[1])||1, nx=pd[0]/pl, ny=pd[1]/pl, tx=-ny, ty=nx, ext=Math.hypot(bx,by);
+    const clip=(t)=>[tx*t,ty*t];
+    const p1=clip(-ext),p2=clip(ext), plane=[[...p1,zb],[...p2,zb],[...p2,zb],[...p2,zt],[...p2,zt],[...p1,zt],[...p1,zt],[...p1,zb]].map(p=>[Math.max(-bx,Math.min(bx,p[0])),Math.max(-by,Math.min(by,p[1])),p[2]]);
+    const sp=D.sprue, sprue=circle(sp[0],sp[1],sp[2],ztop,GATING.sprueDiaIn/2,18);
+    const vents=[]; D.vents.forEach(v=>vents.push(...circle(v.p[0],v.p[1],v.p[2],zt+GATING.ventExtraIn,GATING.ventDiaIn/2,12)));
+    return {tri,lines:[{D:toBuf(boxL),col:"#4a7fb5"},{D:toBuf(plane),col:"#8fb3d9"},{D:toBuf(D.parting),col:"#1f9d55"},{D:toBuf(sprue),col:"#e07a1f"},{D:toBuf(vents),col:"#c0392b"}],ver:Math.random(),mc};
   }
   const v3=SHOP?makeView($("cv3"),()=>{if(!SHOPGEO) SHOPGEO=buildShop(); return SHOPGEO;}):null;
   function renderShop(){
@@ -1445,14 +1590,15 @@ const DYES = [
     v3.set({color:colorInfo(m).hex,finish:"satin"});
     const fl=flags(m);
     $("shopKv").innerHTML=`
-      <dt>Orientation</dt><dd>${AX[mc.up]} up${S.up==="auto"?" (auto: shortest side up)":""}</dd>
+      <dt>Orientation</dt><dd>${S.up==="pour"?`Pour-optimized · tilted ${num(mc.design.tilt,0)}° off the nearest file axis`:S.up==="auto"?"Shortest side up":`${AX[+S.up]} up`}</dd>
+      <dt>Air pockets</dt><dd>${mc.design.vents.filter(v=>!v.extra).length} pocket${mc.design.vents.filter(v=>!v.extra).length===1?"":"s"} to vent · ${mc.vents} vent${mc.vents===1?"":"s"} total · ${num(mc.design.ceil*100,0)}% of the surface is flat ceiling</dd>
       <dt>Casting box</dt><dd>${num(mc.box.x,2)} × ${num(mc.box.y,2)} × ${num(mc.box.z,2)} in · ${num(mc.boxIn3,1)} in³</dd>
       <dt>Surface</dt><dd>${p.smooth?"Smooth · SLA master · tin-cure rubber":"Standard · FDM master · standard rubber"}</dd>
       <dt>Rubber / mold</dt><dd>${num(mc.silIn3,1)} in³</dd>
       <dt>Tooling</dt><dd>${mc.molds} mold${mc.molds>1?"s":""} (${m.moldLife} pulls each) + master · sell ${usd(p.moldSell)} · ${esc(PRICING.moldPolicy)}${p.smooth?` · smooth extra ${usd(p.smoothExtra)}`:""}</dd>
       <dt>Sprue + vents</dt><dd>${num(mc.gateIn3,3)} in³ per casting (${num(mc.gateIn3/Math.max(mc.partIn3,1e-9)*100,0)}% of part)</dd>
       <dt>Charged / casting</dt><dd>${num(p.chargeIn3Each,3)} in³${m.gateRecovery?` (${Math.round(m.gateRecovery*100)}% gate recovery)`:""}</dd>
-      <dt>Rate</dt><dd>${p.breakQty}+ break · ${usd(p.rate,4)}/in³ + ${usd(p.perPart)}/part</dd>
+      <dt>Resin</dt><dd>${p.pack?p.cv.list.map(([k,n])=>`${n} × ${num(k.in3,0)} in³ pack`).join(" + "):"by volume"} · ${num(p.need,1)} in³ needed · ${usd(p.matPrice)}</dd><dt>Pour/cure</dt><dd>${usd(p.laborPrice)} · covers up to ${isFinite(p.cap)?p.cap:"—"} castings${p.large?" · LARGE ORDER":""}</dd>
       <dt>Price (goods)</dt><dd>${usd(p.goods)}${p.minAdj>0.004?` incl. ${usd(p.minAdj)} minimum`:""}</dd>
       <dt>Ship weight</dt><dd>${num(p.shipLb,2)} lb · ground ${usd(p.shipOpts.ground)} · expedited ${usd(p.shipOpts.expedited)}</dd>
       <dt>Version</dt><dd>${esc(VERSION)} · price file ${esc(PRICING.asOf)}</dd>
@@ -1460,6 +1606,8 @@ const DYES = [
   }
   if(SHOP){
     $("shopUp").addEventListener("change",e=>{S.up=e.target.value;SHOPGEO=null;refresh();});
+    $("shopPour").addEventListener("click",()=>{const b=$("shopPour");b.disabled=true;b.textContent="Finding the best pour…";
+      setTimeout(()=>{S.up="pour";$("shopUp").value="pour";SHOPGEO=null;refresh();b.disabled=false;b.textContent="Reorient to pour";},30);});
   }
 
   // ---------- loader: the cast-logo close, retimed to the wait ----------
@@ -1493,6 +1641,8 @@ const DYES = [
   }
 
   document.querySelectorAll(".js-ver").forEach(el=>el.textContent=VERSION);
+  document.querySelectorAll(".js-review").forEach(el=>el.textContent=PRICING.reviewOver||65);
+  document.querySelectorAll(".js-connect").forEach(el=>{if(/^https:\/\//i.test(PRICING.connectUrl||"")) el.href=PRICING.connectUrl; else el.removeAttribute("href");});
 
   document.querySelectorAll('input[name=itar]').forEach(r=>r.addEventListener("change",()=>{$("itarNote").hidden=r.value!=="yes";}));
   document.querySelectorAll('input[name=dwg]').forEach(r=>r.addEventListener("change",()=>{$("dwgWrap").hidden=r.value!=="yes";$("dwgNo").hidden=r.value!=="no";}));
