@@ -196,6 +196,15 @@ table.q td small{display:block;color:var(--muted);font-size:12px}
 table.q tfoot td{border-bottom:0;font-weight:600}
 table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display);font-stretch:62.5%;font-size:22px;color:var(--teal)}
 .fine{font-size:12px;color:var(--muted);margin:12px 0 0}
+.vl-bar{position:relative;width:min(280px,70vw);height:6px;margin:12px auto 0;border-radius:3px;background:rgba(226,226,223,.18);overflow:hidden}
+.vl-bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#18626D,#9BAEC5);border-radius:3px;transition:width .25s linear}
+.deliv{display:flex;align-items:center;gap:10px;font-size:13px;color:#4d5d74;margin-top:4px}
+.deliv .dv-bar{flex:0 0 120px;height:5px;border-radius:3px;background:#d5d8dc;overflow:hidden;position:relative}
+.deliv .dv-bar i{position:absolute;top:0;bottom:0;width:40%;background:#758DAB;border-radius:3px;animation:dvslide 1.4s ease-in-out infinite}
+.deliv.done .dv-bar{display:none}.deliv.done{color:#2f6b2f}
+@keyframes dvslide{0%{left:-40%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){.deliv .dv-bar i{animation:none;left:30%}}
+@media print{.deliv{display:none!important}}
 .status{font-size:14px;margin-top:10px;min-height:1.4em}
 .status.ok{color:#2f6b2f}.status.err{color:#a4271a}
 
@@ -461,6 +470,7 @@ body{margin:0;padding:0;overflow:hidden;background:radial-gradient(120% 90% at 5
         </svg>
       </div></div>
       <p class="vl-msg" id="loaderMsg">Loading…</p>
+      <div class="vl-bar" id="loaderBar" hidden><i></i></div>
     </div>
 
     <div class="head">
@@ -646,6 +656,7 @@ body{margin:0;padding:0;overflow:hidden;background:radial-gradient(120% 90% at 5
             <label class="opt"><input type="checkbox" id="cRights"> <span>I own this design or have permission to share it, and it isn't confidential, or an NDA with Vitrus Research is in place.</span></label>
             <p class="fine quiet" style="margin-top:6px">Your details and part file are delivered by a third-party form service (FormSubmit) to Vitrus Research by email. Vitrus doesn't control how third-party services handle data in transit and isn't responsible for designs uploaded without the rights to share them.</p>
             <div class="status" id="sendStatus" role="status"></div>
+            <div class="deliv" id="deliv" hidden><span class="dv-bar"><i></i></span><span class="dv-txt"></span></div>
           </fieldset>
           </div>
         </div>
@@ -763,7 +774,7 @@ body{margin:0;padding:0;overflow:hidden;background:radial-gradient(120% 90% at 5
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"priceVersion":"002","asOf":"2026-12-03","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.35,"perIn3":0.127},"sla":{"fixed":10.16,"perIn3":0.5207},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":31.3563},{"in3":386.6399,"price":158.5849},{"in3":1933.1997,"price":623.9891}],"perIn3":0.4102,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":36.8173},{"in3":215.9158,"price":104.8512},{"in3":2159.1581,"price":891.2352}],"perIn3":0.4856,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":37.211},{"in3":414.2571,"price":177.9143},{"in3":2071.2854,"price":723.2523}],"perIn3":0.4295,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":31.6738},{"in3":414.2571,"price":153.5049},{"in3":2071.2854,"price":638.0353}],"perIn3":0.3706,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.2773}],"perIn3":0.6826,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":34.3535},{"in3":376.5973,"price":176.2379},{"in3":1933.1997,"price":695.4139}],"perIn3":0.468,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":36.4363},{"in3":426.8103,"price":185.3819},{"in3":2134.0516,"price":755.6627}],"perIn3":0.4343,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":36.8173}],"perIn3":0.7262,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0397,"pricing":"volume","packs":[],"perIn3":0.441,"laborPerPart":11.9274,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0499,"laborPerPart":23.8548,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.1457,"laborPerPart":59.6371,"moldPerIn3":0.7445,"moldSmoothPerIn3":0.7445}],"version":"01.12.002"}</script>
+<script type="application/json" id="pricing">{"priceVersion":"002","asOf":"2026-12-03","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.35,"perIn3":0.127},"sla":{"fixed":10.16,"perIn3":0.5207},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"Rigid White","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":31.3563},{"in3":386.6399,"price":158.5849},{"in3":1933.1997,"price":623.9891}],"perIn3":0.4102,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U75W-180","label":"Rigid White, Warm Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":36.8173},{"in3":215.9158,"price":104.8512},{"in3":2159.1581,"price":891.2352}],"perIn3":0.4856,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80K-250","label":"Rigid Black, Hot Duty","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":37.211},{"in3":414.2571,"price":177.9143},{"in3":2071.2854,"price":723.2523}],"perIn3":0.4295,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U80N-263","label":"High-Heat Natural","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":31.6738},{"in3":414.2571,"price":153.5049},{"in3":2071.2854,"price":638.0353}],"perIn3":0.3706,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U65A-200","label":"Tough Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.2773}],"perIn3":0.6826,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U72C","label":"Clear Amber","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":34.3535},{"in3":376.5973,"price":176.2379},{"in3":1933.1997,"price":695.4139}],"perIn3":0.468,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U45T","label":"Semi-Rigid Translucent","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":36.4363},{"in3":426.8103,"price":185.3819},{"in3":2134.0516,"price":755.6627}],"perIn3":0.4343,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-U70A","label":"Flexible Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":36.8173}],"perIn3":0.7262,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-S30A","label":"Silicone Rubber","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0397,"pricing":"volume","packs":[],"perIn3":0.441,"laborPerPart":11.9274,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-P1W","label":"Plaster, White","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0499,"laborPerPart":23.8548,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037},{"pn":"VR-M1","label":"Metal, Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.1457,"laborPerPart":59.6371,"moldPerIn3":0.7445,"moldSmoothPerIn3":0.7445}],"version":"01.13.002"}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -1549,12 +1560,13 @@ const DYES = [
     const jpg=await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(new Error("couldn't render the estimate")),"image/jpeg",0.88));
     return pdfFromJpeg(new Uint8Array(await jpg.arrayBuffer()),cv.width,cv.height);
   }
-  async function postEstimate(fields,f,pdf,drawing){
+  async function postEstimate(fields,f,pdf,drawing,onProgress){
     /* One email via a regular browser form post (multipart) into a hidden frame, one file per field.
        Tested Dec 3 2026: this path delivered every attachment; fetch() posts dropped files or whole emails,
-       a .zip was stripped, and two files under one field name kept only the last. FormSubmit answers slowly
-       (about a minute) and its reply can't be read from here, so we report "sent" once the upload has had
-       time to go out and leave the frame in place to finish. */
+       a .zip was stripped, and two files under one field name kept only the last.
+       A form post reports no upload progress, so the bar is timed from the upload size (~120 kB/s worst case).
+       FormSubmit answers about a minute after it has everything; the frame's load event then marks delivery.
+       Returns {delivered}: a promise that resolves true on that answer, or false if none comes in 3 minutes. */
     if(!navigator.onLine) throw new Error("you appear to be offline");
     const A=CONFIG.attach, files=[];
     if(f) files.push([A.part,new File([f.blob],`${S.qno}.3mf`,{type:"model/3mf"})]);
@@ -1569,10 +1581,20 @@ const DYES = [
     Object.entries(fields).forEach(([k,v])=>{const t=document.createElement("textarea");t.name=k;t.value=String(v);form.appendChild(t);}); // textarea keeps line breaks
     try{files.forEach(([k,v])=>{const i=document.createElement("input");i.type="file";i.name=k;const dt=new DataTransfer();dt.items.add(v);i.files=dt.files;form.appendChild(i);});}
     catch(e){form.remove();fr.remove();throw new Error("this browser can't attach files; please try Chrome, Edge, Firefox or Safari");}
-    document.body.appendChild(form); form.submit(); setTimeout(()=>form.remove(),1000);
-    const bytes=files.reduce((s,x)=>s+x[1].size,0)+2e4;
-    await new Promise(r=>setTimeout(r,Math.min(45000,8000+bytes/120))); // ~120 kB/s worst-case upload, plus 8 s
-    setTimeout(()=>fr.remove(),300000);
+    document.body.appendChild(form);
+    let tSub=Infinity; // the blank frame fires its own load event; only a load well after the post counts
+    const delivered=new Promise(res=>{
+      fr.addEventListener("load",()=>{if(performance.now()-tSub>2000) res(true);});
+      setTimeout(()=>res(false),180000);
+    });
+    delivered.then(()=>setTimeout(()=>fr.remove(),1000));
+    tSub=performance.now(); form.submit(); setTimeout(()=>form.remove(),1000);
+    const bytes=files.reduce((s,x)=>s+x[1].size,0)+2e4, ms=Math.min(45000,8000+bytes/120), t0=performance.now();
+    await new Promise(r=>{
+      const tick=()=>{const k=Math.min(1,(performance.now()-t0)/ms); onProgress&&onProgress(k); if(k>=1) r(); else setTimeout(tick,150);};
+      tick(); delivered.then(ok=>{if(ok){onProgress&&onProgress(1);r();}}); // a real answer ends the wait early
+    });
+    return {delivered};
   }
   async function send(){
     const st=$("sendStatus"), em=$("cEmail").value.trim();
@@ -1589,7 +1611,7 @@ const DYES = [
     veilOn("Preparing your part file…"); await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
     const plan=await filePlan(); veilMsg("Saving a copy of your estimate…");
     let pdf=null, pdfNote=""; try{pdf=await estimatePdf();pdfNote=`${S.qno}-estimate.pdf attached (the estimate as the customer saw it).`;}catch(e){pdfNote=`Couldn't make the PDF copy (${e.message}).`;}
-    veilMsg("Sending your estimate…");
+    veilMsg("Uploading your estimate…");
     const fields={
       _subject:`Vitrus ${S.qno}`, _template:"table", _captcha:"false",
       "Estimate number":S.qno, "Rights confirmed":"Yes, customer confirmed they own or may share the design (or an NDA is in place)", name:$("cName").value.trim(), email:em, company:$("cCompany").value.trim(), phone:$("cPhone").value.trim(),
@@ -1597,10 +1619,18 @@ const DYES = [
       "Part file":plan.note, "Estimate PDF":pdfNote, "Export-controlled (ITAR)":"No (customer confirmed)",
       "Dimensioned drawing":dwg==="yes"?`${S.qno}-drawing.pdf attached (${dwgF.name}, ${num(dwgF.size/1e6,2)} MB)`:"None; work from the model", "Quote details":quoteText(q), "Shop numbers (not shown to customer)":backendText(q)};
     try{
-      await postEstimate(fields,plan.send?plan.f:null,pdf,dwg==="yes"?dwgF:null);
-      await veilOff(); S.sent=true; st.className="status ok";
+      const bar=$("loaderBar"), fill=bar.firstElementChild; fill.style.width="0"; bar.hidden=false;
+      const r=await postEstimate(fields,plan.send?plan.f:null,pdf,dwg==="yes"?dwgF:null,k=>{
+        fill.style.width=(k*100).toFixed(1)+"%"; veilMsg(k<1?`Uploading your estimate… ${Math.round(k*100)}%`:"Upload complete");});
+      await new Promise(r=>setTimeout(r,350));
+      await veilOff(); bar.hidden=true; S.sent=true; st.className="status ok";
+      const dv=$("deliv"), dvt=dv.querySelector(".dv-txt"), guard=e=>{e.preventDefault();e.returnValue="";};
+      dv.className="deliv"; dv.hidden=false; dvt.textContent="Finishing delivery. Please keep this page open for about a minute.";
+      window.addEventListener("beforeunload",guard); S.deliv="pending";
+      r.delivered.then(ok=>{window.removeEventListener("beforeunload",guard); S.deliv=ok?"done":null;
+        if(ok){dv.className="deliv done";dvt.textContent="Delivered to Vitrus Research.";} else dv.hidden=true; refresh();});
       st.textContent=`Sent. Your estimate number is ${S.qno}. Choose "Save as PDF" in the print window to keep a copy; Vitrus Research will follow up by email.`;
-      refresh(); setTimeout(()=>window.print(),400);
+      refresh(); dv.scrollIntoView({block:"nearest"}); setTimeout(()=>window.print(),400);
     }catch(e){await veilOff();st.className="status err";st.textContent=`We couldn't send that (${e.message}). Try again, or email Inquire@VitrusResearch.com with ${S.qno}.`;}
     btn.disabled=false;
   }
@@ -1689,7 +1719,7 @@ const DYES = [
   function veilOff(){
     const ov=$("loader"); if(ov.hidden) return Promise.resolve();
     veilTargets().forEach(el=>el.inert=false); ov.classList.add("out");
-    return new Promise(r=>setTimeout(()=>{cancelAnimationFrame(veilRaf);ov.hidden=true;ov.classList.remove("veil","out");S.busy=false;refresh();r();},260));
+    return new Promise(r=>setTimeout(()=>{cancelAnimationFrame(veilRaf);ov.hidden=true;$("loaderBar").hidden=true;ov.classList.remove("veil","out");S.busy=false;refresh();r();},260));
   }
 
   document.querySelectorAll(".js-ver").forEach(el=>el.textContent=VERSION);
@@ -1724,7 +1754,7 @@ const DYES = [
     $("next").hidden=S.step===3; $("send").hidden=S.step!==3; $("print").hidden=S.step!==3||!S.sent;
     $("next").disabled=!canNext()||S.busy;
     const qtyMsg=S.step===0&&stl&&$("sizeOk").checked&&S.qty<PRICING.minQty?`Minimum order is ${PRICING.minQty} castings.`:"";
-    $("cmdNote").textContent=S.step===3?(S.sent?`Sent as ${S.qno}`:S.qno):(qtyMsg||(canNext()?"":CMD[S.step]));
+    $("cmdNote").textContent=S.step===3?(S.sent?(S.deliv==="pending"?`Sent as ${S.qno} · finishing delivery, keep this page open`:S.deliv==="done"?`Delivered as ${S.qno}`:`Sent as ${S.qno}`):S.qno):(qtyMsg||(canNext()?"":CMD[S.step]));
   }
   function show(n,scroll){
     S.step=Math.max(0,Math.min(3,n));
