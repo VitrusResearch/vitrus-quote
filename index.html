@@ -542,14 +542,14 @@ input[type=range]{width:100%;accent-color:#18626D}
     <!-- STEP 1 -->
     <section class="pane" id="s0">
       <h1 class="instr">Upload your part and check it</h1>
-      <p class="sub">Drop in an STL of the part you want cast. It's read in your browser; it only reaches us if you send the estimate.</p>
+      <p class="sub">Drop in a 3D file of the part you want cast (STL, 3MF, OBJ, PLY or GLB). It's read in your browser; it only reaches us if you send the estimate.</p>
       <p class="fine" style="margin:-4px 0 12px">Only upload designs you own or have permission to share. If the part is confidential, don't upload it yet: email Inquire@VitrusResearch.com and we'll put an NDA in place first.</p>
       <div class="cols">
         <div>
-          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an STL file">
-            <div><b id="dropTitle">Drop an STL file here</b><br><small id="dropSub">or click to browse · binary or ASCII .stl</small></div>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a 3D file">
+            <div><b id="dropTitle">Drop a 3D file here</b><br><small id="dropSub">or click to browse · STL, 3MF, OBJ, PLY, GLB</small></div>
           </div>
-          <input type="file" id="file" accept=".stl,model/stl,application/sla" hidden>
+          <input type="file" id="file" accept=".stl,.3mf,.obj,.ply,.glb,.gltf,model/stl,application/sla,model/3mf" hidden>
           <div class="view" style="margin-top:12px">
             <canvas id="cv1" aria-label="3D view of your part"></canvas>
             <div class="empty" id="empty1">Your part will appear here.</div>
@@ -883,7 +883,7 @@ input[type=range]{width:100%;accent-color:#18626D}
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"priceVersion":"002","asOf":"2026-12-03","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.35,"perIn3":0.127},"sla":{"fixed":10.16,"perIn3":0.5207},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":31.3563},{"in3":386.6399,"price":158.5849},{"in3":1933.1997,"price":623.9891}],"perIn3":0.4102,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":36.8173},{"in3":215.9158,"price":104.8512},{"in3":2159.1581,"price":891.2352}],"perIn3":0.4856,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":37.211},{"in3":414.2571,"price":177.9143},{"in3":2071.2854,"price":723.2523}],"perIn3":0.4295,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"black"},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":31.6738},{"in3":414.2571,"price":153.5049},{"in3":2071.2854,"price":638.0353}],"perIn3":0.3706,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.2773}],"perIn3":0.6826,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"amber"},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":34.3535},{"in3":376.5973,"price":176.2379},{"in3":1933.1997,"price":695.4139}],"perIn3":0.468,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"amber"},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":36.4363},{"in3":426.8103,"price":185.3819},{"in3":2134.0516,"price":755.6627}],"perIn3":0.4343,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"translucent"},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":36.8173}],"perIn3":0.7262,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"translucent"},{"pn":"VR-S30A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0397,"pricing":"volume","packs":[],"perIn3":0.441,"laborPerPart":11.9274,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0499,"laborPerPart":23.8548,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.1457,"laborPerPart":59.6371,"moldPerIn3":0.7445,"moldSmoothPerIn3":0.7445,"natural":"pewter"}],"version":"03.02.002"}</script>
+<script type="application/json" id="pricing">{"priceVersion":"002","asOf":"2026-12-03","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.35,"perIn3":0.127},"sla":{"fixed":10.16,"perIn3":0.5207},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":31.3563},{"in3":386.6399,"price":158.5849},{"in3":1933.1997,"price":623.9891}],"perIn3":0.4102,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":36.8173},{"in3":215.9158,"price":104.8512},{"in3":2159.1581,"price":891.2352}],"perIn3":0.4856,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":37.211},{"in3":414.2571,"price":177.9143},{"in3":2071.2854,"price":723.2523}],"perIn3":0.4295,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"black"},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":31.6738},{"in3":414.2571,"price":153.5049},{"in3":2071.2854,"price":638.0353}],"perIn3":0.3706,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.2773}],"perIn3":0.6826,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"amber"},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":34.3535},{"in3":376.5973,"price":176.2379},{"in3":1933.1997,"price":695.4139}],"perIn3":0.468,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"amber"},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":36.4363},{"in3":426.8103,"price":185.3819},{"in3":2134.0516,"price":755.6627}],"perIn3":0.4343,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"translucent"},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":36.8173}],"perIn3":0.7262,"laborPerPart":2.3855,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"translucent"},{"pn":"VR-S30A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Soft, weather-resistant rubber parts and over-molds.","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0397,"pricing":"volume","packs":[],"perIn3":0.441,"laborPerPart":11.9274,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0499,"laborPerPart":23.8548,"moldPerIn3":0.441,"moldSmoothPerIn3":0.7037,"natural":"white"},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.1457,"laborPerPart":59.6371,"moldPerIn3":0.7445,"moldSmoothPerIn3":0.7445,"natural":"pewter"}],"version":"03.03.002"}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -945,6 +945,129 @@ const DYES = [
     }
     if(!P.length) throw new Error("no triangles");
     return P;
+  }
+  // ---------- other mesh formats: each reader returns {P: triangle corners, unit: "mm"|"cm"|"m"|"in"|"ft" or null if the file doesn't say} ----------
+  async function inflateRaw(u){
+    if(!window.DecompressionStream) throw new Error("this browser can't unzip files");
+    const s=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw")); return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  async function unzipEntries(buf,want){ // -> {name: Uint8Array} for entries whose name passes want()
+    const dv=new DataView(buf), u=new Uint8Array(buf); let e=-1;
+    for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--) if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+    if(e<0) throw new Error("not a zip");
+    const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true); const out={}, dec=new TextDecoder();
+    for(let k=0;k<n;k++){
+      const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), lo=dv.getUint32(p+42,true);
+      const name=dec.decode(u.subarray(p+46,p+46+nl)); p+=46+nl+xl+cl;
+      if(!want(name)) continue;
+      const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u.subarray(ds,ds+csize);
+      out[name]=method===0?data:method===8?await inflateRaw(data):(()=>{throw new Error("unsupported zip method");})();
+    }
+    return out;
+  }
+  const UNIT3MF={micron:["mm",0.001],millimeter:["mm",1],centimeter:["cm",1],meter:["m",1],inch:["in",1],foot:["ft",1]};
+  const mat4mul=(a,b)=>{const r=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[i*4+j]+=a[i*4+k]*b[k*4+j];return r;}; // row-major, row vectors: p*A*B
+  const I4=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  async function read3MF(buf){
+    const files=await unzipEntries(buf,n=>/\.model$/i.test(n)), dec=new TextDecoder(), names=Object.keys(files);
+    if(!names.length) throw new Error("no 3D model inside");
+    const main=names.find(n=>/^\/?3D\/3dmodel\.model$/i.test(n))||names[0], docs={}, at=(s,k)=>{const m=new RegExp("(?:^|\\s)"+k+'="([^"]*)"').exec(s);return m?m[1]:null;};
+    const tr=s=>{const t=s&&at(s,"transform");if(!t)return I4;const v=t.trim().split(/\s+/).map(Number);return [v[0],v[1],v[2],0,v[3],v[4],v[5],0,v[6],v[7],v[8],0,v[9],v[10],v[11],1];};
+    const doc=name=>{const key=name.replace(/^\//,""), full=Object.keys(files).find(n=>n.replace(/^\//,"").toLowerCase()===key.toLowerCase()); if(!full) return null;
+      if(docs[full]) return docs[full]; const x=dec.decode(files[full]), objs={};
+      const re=/<(?:\w+:)?object\b([^>]*)>([\s\S]*?)<\/(?:\w+:)?object>/g; let m;
+      while((m=re.exec(x))){const id=at(m[1],"id"), body=m[2];
+        if(/<(?:\w+:)?mesh\b/.test(body)){const V=[],Tr=[];let q;
+          const rv=/<(?:\w+:)?vertex\b([^>]*)\/?>/g; while((q=rv.exec(body))) V.push(+at(q[1],"x"),+at(q[1],"y"),+at(q[1],"z"));
+          const rt=/<(?:\w+:)?triangle\b([^>]*)\/?>/g; while((q=rt.exec(body))) Tr.push(+at(q[1],"v1"),+at(q[1],"v2"),+at(q[1],"v3"));
+          objs[id]={V,T:Tr};}
+        else {const C=[];let q;const rc=/<(?:\w+:)?component\b([^>]*)\/?>/g; while((q=rc.exec(body))) C.push({id:at(q[1],"objectid"),path:at(q[1],"p:path")||at(q[1],"path"),M:tr(q[1])}); objs[id]={C};}}
+      const items=[];let q;const ri=/<(?:\w+:)?item\b([^>]*)\/?>/g; while((q=ri.exec(x))) items.push({id:at(q[1],"objectid"),path:at(q[1],"p:path"),M:tr(q[1])});
+      const u=(/<(?:\w+:)?model\b([^>]*)>/.exec(x)||[])[1]; return docs[full]={objs,items,unit:(u&&at(u,"unit"))||"millimeter",name:full};};
+    const D=doc(main), U=UNIT3MF[D.unit]||UNIT3MF.millimeter, out=[];
+    const emit=(d,id,M,depth)=>{const o=d&&d.objs[id]; if(!o||depth>16) return;
+      if(o.V){const V=o.V; for(let i=0;i<o.T.length;i++){const j=o.T[i]*3, x=V[j],y=V[j+1],z=V[j+2];
+        out.push((x*M[0]+y*M[4]+z*M[8]+M[12])*U[1],(x*M[1]+y*M[5]+z*M[9]+M[13])*U[1],(x*M[2]+y*M[6]+z*M[10]+M[14])*U[1]);}}
+      else o.C.forEach(c=>emit(c.path?doc(c.path):d,c.id,mat4mul(c.M,M),depth+1));};
+    (D.items.length?D.items:Object.keys(D.objs).map(id=>({id,M:I4}))).forEach(it=>emit(it.path?doc(it.path):D,it.id,it.M,0));
+    if(!out.length) throw new Error("no triangles");
+    return {P:new Float32Array(out),unit:U[0]};
+  }
+  function readOBJ(buf){
+    const txt=new TextDecoder().decode(buf), V=[], out=[]; let i=0;
+    for(const line of txt.split(/\r?\n/)){
+      if(line.charCodeAt(0)===118&&line.charCodeAt(1)===32){const s=line.trim().split(/\s+/);V.push(+s[1],+s[2],+s[3]);}
+      else if(line.charCodeAt(0)===102&&line.charCodeAt(1)===32){const s=line.trim().split(/\s+/).slice(1).map(t=>{const n=parseInt(t,10);return n<0?V.length/3+n:n-1;});
+        for(let k=1;k+1<s.length;k++) for(const ix of [s[0],s[k],s[k+1]]) out.push(V[ix*3],V[ix*3+1],V[ix*3+2]);}
+    }
+    if(!out.length) throw new Error("no faces");
+    return {P:new Float32Array(out),unit:null};
+  }
+  function readPLY(buf){
+    const u=new Uint8Array(buf), head=new TextDecoder().decode(u.subarray(0,Math.min(u.length,8192))), he=head.indexOf("end_header");
+    if(!/^ply/.test(head)||he<0) throw new Error("not a PLY file");
+    let body=he+"end_header".length; while(u[body]===13) body++; if(u[body]===10) body++;
+    const lines=head.slice(0,he).split(/\r?\n/), fmt=(/format\s+(\S+)/.exec(head)||[])[1], els=[];
+    for(const l of lines){const s=l.trim().split(/\s+/); if(s[0]==="element") els.push({name:s[1],n:+s[2],props:[]}); else if(s[0]==="property"&&els.length) els[els.length-1].props.push(s[1]==="list"?{list:true,ct:s[2],it:s[3],name:s[4]}:{t:s[1],name:s[2]});}
+    const V=[], out=[], face=(ix)=>{for(let k=1;k+1<ix.length;k++) for(const a of [ix[0],ix[k],ix[k+1]]) out.push(V[a*3],V[a*3+1],V[a*3+2]);};
+    if(fmt==="ascii"){
+      const tok=new TextDecoder().decode(u.subarray(body)).trim().split(/\s+/); let p=0;
+      for(const e of els) for(let r=0;r<e.n;r++){const vals={};
+        for(const pr of e.props){if(pr.list){const c=+tok[p++], a=[];for(let k=0;k<c;k++)a.push(+tok[p++]);vals[pr.name]=a;} else vals[pr.name]=+tok[p++];}
+        if(e.name==="vertex") V.push(vals.x,vals.y,vals.z); else if(e.name==="face") face(vals.vertex_indices||vals.vertex_index||[]);}
+    } else {
+      const le=fmt!=="binary_big_endian", dv=new DataView(buf); let p=body;
+      const SZ={char:1,int8:1,uchar:1,uint8:1,short:2,int16:2,ushort:2,uint16:2,int:4,int32:4,uint:4,uint32:4,float:4,float32:4,double:8,float64:8};
+      const rd=t=>{let v;switch(t){case"char":case"int8":v=dv.getInt8(p);break;case"uchar":case"uint8":v=dv.getUint8(p);break;case"short":case"int16":v=dv.getInt16(p,le);break;
+        case"ushort":case"uint16":v=dv.getUint16(p,le);break;case"int":case"int32":v=dv.getInt32(p,le);break;case"uint":case"uint32":v=dv.getUint32(p,le);break;
+        case"float":case"float32":v=dv.getFloat32(p,le);break;default:v=dv.getFloat64(p,le);} p+=SZ[t]; return v;};
+      for(const e of els){
+        const plain=e.props.every(pr=>!pr.list), xi=e.props.findIndex(pr=>pr.name==="x");
+        for(let r=0;r<e.n;r++){
+          if(e.name==="vertex"&&plain){let x,y,z; for(const pr of e.props){const v=rd(pr.t); if(pr.name==="x")x=v;else if(pr.name==="y")y=v;else if(pr.name==="z")z=v;} V.push(x,y,z); continue;}
+          for(const pr of e.props){ if(pr.list){const c=rd(pr.ct), a=new Array(c); for(let k=0;k<c;k++) a[k]=rd(pr.it); if(e.name==="face"&&/vertex_ind/.test(pr.name)) face(a);} else rd(pr.t);}
+        }
+      }
+    }
+    if(!out.length) throw new Error("no faces");
+    return {P:new Float32Array(out),unit:null};
+  }
+  function readGLTF(buf,isText){
+    let J, bin=null; const u=new Uint8Array(buf), dec=new TextDecoder();
+    if(isText) J=JSON.parse(dec.decode(u));
+    else {const dv=new DataView(buf); if(dv.getUint32(0,true)!==0x46546C67) throw new Error("not a GLB file"); let p=12;
+      while(p<buf.byteLength){const len=dv.getUint32(p,true), type=dv.getUint32(p+4,true), d=u.subarray(p+8,p+8+len); if(type===0x4E4F534A) J=JSON.parse(dec.decode(d)); else if(type===0x004E4942) bin=d; p+=8+len;}}
+    if((J.extensionsRequired||[]).some(x=>/draco|meshopt|quantiz/i.test(x))) throw new Error("compressed glTF (Draco/meshopt) isn't supported; export it uncompressed");
+    const bufs=(J.buffers||[]).map((b,i)=>{if(!b.uri) return bin; const m=/^data:[^,]*;base64,(.*)$/.exec(b.uri); if(!m) throw new Error("this .gltf uses a separate .bin file; export as .glb instead");
+      const s=atob(m[1]), a=new Uint8Array(s.length); for(let k=0;k<s.length;k++) a[k]=s.charCodeAt(k); return a;});
+    const NC={SCALAR:1,VEC3:3,VEC4:4,VEC2:2}, CT={5120:[1,"Int8"],5121:[1,"Uint8"],5122:[2,"Int16"],5123:[2,"Uint16"],5125:[4,"Uint32"],5126:[4,"Float32"]};
+    const acc=i=>{const a=J.accessors[i], bv=J.bufferViews[a.bufferView], b=bufs[bv.buffer], [sz,ty]=CT[a.componentType], nc=NC[a.type], st=bv.byteStride||sz*nc;
+      const dv=new DataView(b.buffer,b.byteOffset+(bv.byteOffset||0)+(a.byteOffset||0)), r=new Array(a.count*nc);
+      for(let k=0;k<a.count;k++) for(let c=0;c<nc;c++) r[k*nc+c]=dv["get"+ty](k*st+c*sz,true); return r;};
+    const local=n=>{if(n.matrix){const m=n.matrix;return [m[0],m[1],m[2],m[3],m[4],m[5],m[6],m[7],m[8],m[9],m[10],m[11],m[12],m[13],m[14],m[15]];}
+      const [x,y,z,w]=n.rotation||[0,0,0,1], [sx,sy,sz]=n.scale||[1,1,1], t=n.translation||[0,0,0];
+      return [(1-2*(y*y+z*z))*sx,2*(x*y+z*w)*sx,2*(x*z-y*w)*sx,0, 2*(x*y-z*w)*sy,(1-2*(x*x+z*z))*sy,2*(y*z+x*w)*sy,0, 2*(x*z+y*w)*sz,2*(y*z-x*w)*sz,(1-2*(x*x+y*y))*sz,0, t[0],t[1],t[2],1];};
+    const out=[];
+    const walk=(ni,M,d)=>{const n=J.nodes[ni]; if(d>32) return; const W=mat4mul(local(n),M);
+      if(n.mesh!=null) for(const pr of J.meshes[n.mesh].primitives){ if((pr.mode??4)!==4||pr.attributes.POSITION==null) continue;
+        const P=acc(pr.attributes.POSITION), ix=pr.indices!=null?acc(pr.indices):[...Array(P.length/3).keys()];
+        for(const k of ix){const x=P[k*3],y=P[k*3+1],z=P[k*3+2]; out.push(x*W[0]+y*W[4]+z*W[8]+W[12], x*W[1]+y*W[5]+z*W[9]+W[13], x*W[2]+y*W[6]+z*W[10]+W[14]);}}
+      (n.children||[]).forEach(c=>walk(c,W,d+1));};
+    const sc=J.scenes&&J.scenes[J.scene||0], roots=sc?sc.nodes:(J.nodes||[]).map((_,i)=>i);
+    roots.forEach(r=>walk(r,I4,0));
+    if(!out.length) throw new Error("no triangle meshes");
+    // glTF is in meters with Y up: convert to millimeters, Z up
+    const P=new Float32Array(out.length); for(let i=0;i<out.length;i+=3){P[i]=out[i]*1000;P[i+1]=-out[i+2]*1000;P[i+2]=out[i+1]*1000;}
+    return {P,unit:"mm"};
+  }
+  const MESH_EXT=/\.(stl|3mf|obj|ply|glb|gltf)$/i;
+  async function readMesh(f,buf){
+    const ext=(MESH_EXT.exec(f.name)||[])[1].toLowerCase();
+    if(ext==="stl") return {P:readSTL(buf),unit:null};
+    if(ext==="3mf") return read3MF(buf);
+    if(ext==="obj") return readOBJ(buf);
+    if(ext==="ply") return readPLY(buf);
+    return readGLTF(buf,ext==="gltf");
   }
   function analyzeMesh(P){
     const T=P.length/9; if(!T) throw new Error("no triangles");
@@ -1417,14 +1540,16 @@ const DYES = [
   function geomChanged(){GEO=buildGeo(); SHOPGEO=null; MESH=null; v1.draw(); v2.draw(); if(SHOP) v3.draw();}
   function readFile(f){
     if(!f) return;
-    if(!/\.stl$/i.test(f.name)){$("dropTitle").textContent="That isn't an STL file";$("dropSub").textContent="Export your part as .stl and try again";return;}
+    if(!MESH_EXT.test(f.name)){$("dropTitle").textContent="That file type isn't supported";$("dropSub").textContent="Use STL, 3MF, OBJ, PLY or GLB";return;}
     $("dropTitle").textContent="Reading and optimizing "+f.name+"…";
     const rd=new FileReader();
-    rd.onload=()=>setTimeout(()=>{
-      try{const raw=readSTL(rd.result); stl={name:f.name,raw,...condense(raw)}; S.file=f; packPart();
+    rd.onload=()=>setTimeout(async()=>{
+      try{const m=await readMesh(f,rd.result), raw=m.P;
+        if(m.unit&&[...$("units").options].some(o=>o.value===m.unit)) $("units").value=m.unit;
+        stl={name:f.name,raw,...condense(raw)}; S.file=f; packPart();
         $("dropTitle").textContent=f.name; $("dropSub").textContent="Drop or click to use a different file";
         $("sizeOk").checked=false; geomChanged(); setInspect();}
-      catch(e){stl=null;S.file=null;GEO=null;SHOPGEO=null;$("dropTitle").textContent="Couldn't read "+f.name;$("dropSub").textContent="Export it again as .stl and retry";}
+      catch(e){stl=null;S.file=null;GEO=null;SHOPGEO=null;$("dropTitle").textContent="Couldn't read "+f.name;$("dropSub").textContent=/supported|separate|unzip/.test(e.message)?e.message:"Try exporting it again as STL or 3MF";}
       showSize(); refresh();
     },20);
     rd.readAsArrayBuffer(f);
@@ -1665,7 +1790,7 @@ const DYES = [
     g.drawImage(v2.snap(k),0,0,W,H);
     const img=document.querySelector(".stage .mark"), lw=Math.min(W*0.19,380), lh=lw*(img.naturalHeight/img.naturalWidth||0.38), px=lw*0.07, x=W*0.022, y=H-H*0.032-lh-px*2;
     g.save(); g.shadowColor="rgba(0,0,0,.35)"; g.shadowBlur=8*k; g.shadowOffsetY=2*k; g.drawImage(img,x+px,y+px,lw,lh); g.restore();
-    const name=(stl&&S.file?S.file.name.replace(/\.stl$/i,""):"part").replace(/[^\w.-]+/g,"-");
+    const name=(stl&&S.file?S.file.name.replace(MESH_EXT,""):"part").replace(/[^\w.-]+/g,"-");
     out.toBlob(bl=>{const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=`${name}-vitrus-preview.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
   });
 
@@ -1850,7 +1975,7 @@ const DYES = [
     }
     const r=v=>{const s=String(Math.round(v*100)/100);return s==="-0"?"0":s;}, V=m.V, out=[];
     out.push(`<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">`,
-      `<metadata name="Title">${esc(s.name.replace(/\.stl$/i,""))}</metadata>`+`<metadata name="Description">${esc(s.name)}${simplified?" (simplified review copy)":""}</metadata>`,
+      `<metadata name="Title">${esc(s.name.replace(MESH_EXT,""))}</metadata>`+`<metadata name="Description">${esc(s.name)}${simplified?" (simplified review copy)":""}</metadata>`,
       `<resources><object id="1" type="model"><mesh><vertices>`);
     for(let i=0;i<V.length;i+=3) out.push(`<vertex x="${r(V[i])}" y="${r(V[i+1])}" z="${r(V[i+2])}"/>`);
     out.push(`</vertices><triangles>`);
@@ -2188,7 +2313,7 @@ const DYES = [
   document.querySelectorAll('input[name=dwg]').forEach(r=>r.addEventListener("change",()=>{$("dwgWrap").hidden=r.value!=="yes";$("dwgNo").hidden=r.value!=="no";}));
 
   // ---------- wizard ----------
-  const CMD=["Upload an STL to continue.","Pick a material and color.","Looks right? Continue to your estimate.",""];
+  const CMD=["Upload a 3D file to continue.","Pick a material and color.","Looks right? Continue to your estimate.",""];
   const WAIT=["","Checking your part…","Pouring your preview…","Writing your estimate…"];
   function canNext(){
     if(S.step===0) return !!stl&&S.qty>=1; // the size check is asked in a dialog if the box isn't ticked
