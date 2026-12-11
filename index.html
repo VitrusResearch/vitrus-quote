@@ -280,10 +280,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
 #vlFx{position:absolute;left:0;top:-180px;width:860px;height:470px;overflow:visible;pointer-events:none}
 .vl-msg{position:relative;margin:0;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#9BAEC5}
 
-/* shop view (owner only) */
-.shop .group{border:1px dashed #b5651d;background:#fffaf3}
-.shop .group>legend{color:#9a4f12}
-.shop .kv{font-size:13.5px}
+
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#5b6675;margin-top:6px}
 .legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:3px}
 
@@ -291,7 +288,7 @@ table.q tfoot tr.total td{border-top:2px solid #0F1623;font-family:var(--display
 @media print{
   body{background:#fff;padding:0}
   .win{box-shadow:none;border:0;background:none;padding:0;max-width:none}
-  .titlebar,.head,.steps,.command,.noprint,.instr,.sub,.loader,.shop{display:none!important}
+  .titlebar,.head,.steps,.command,.noprint,.instr,.sub,.loader{display:none!important}
   .client{border:0;box-shadow:none}
   .pane{padding:0}
   .paper{box-shadow:none;border:0;max-width:none}
@@ -440,7 +437,7 @@ body{margin:0;padding:0;overflow:hidden;background:radial-gradient(120% 90% at 5
   #s3 .cols4{flex:1;min-height:0;align-items:stretch}
   #s3 .formcol,#s3 .receipt{max-height:100%;overflow:auto;position:static}
   #s3 .formcol{padding-right:4px}
-  .shop-on #s3:not([hidden]){height:auto}
+  
 }
 @media (max-width:780px){
   .win{width:calc(100vw - 12px);height:calc(100vh - 12px);height:calc(100dvh - 12px);border-radius:6px}
@@ -774,20 +771,8 @@ input[type=range]{width:100%;accent-color:#18626D}
       </div>
     </section>
 
-    <section class="pane shop" id="shop" hidden>
-      <fieldset class="group"><legend>Shop view · internal page, not linked from the site</legend>
-        <div class="cols">
-          <div><div class="view"><canvas id="cv3" aria-label="Part in its casting box with sprue and vents"></canvas><span class="hint">Drag to rotate · right-drag to pan · scroll to zoom</span></div>
-            <div class="legend"><span><i style="background:#4a7fb5"></i>Casting box</span><span><i style="background:#8fb3d9"></i>Parting plane</span><span><i style="background:#1f9d55"></i>Parting line</span><span><i style="background:#e07a1f"></i>Sprue</span><span><i style="background:#c0392b"></i>Vents</span></div></div>
-          <div>
-            <label class="field"><span>Part orientation in the mold</span>
-              <select class="combo" id="shopUp"><option value="auto">Shortest side up</option><option value="pour">Pour-optimized</option><option value="0">X up</option><option value="1">Y up</option><option value="2">Z up</option></select></label>
-            <button type="button" class="btn def" id="shopPour" style="margin:2px 0 10px">Reorient to pour</button>
-            <dl class="kv" id="shopKv"></dl>
-          </div>
-        </div>
-      </fieldset>
-    </section>
+    <canvas id="cvPdf" aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:640px;height:420px"></canvas>
+    
     </div>
 
     <div class="command">
@@ -884,7 +869,7 @@ input[type=range]{width:100%;accent-color:#18626D}
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"priceVersion":"006","asOf":"2026-12-11","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6,"perIn3":0.12},"sla":{"fixed":9.6,"perIn3":0.492},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","natural":"white","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":29.628},{"in3":386.6399,"price":149.844},{"in3":1933.1997,"price":589.596}],"perIn3":0.3876,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","natural":"white","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.788},{"in3":215.9158,"price":99.072},{"in3":2159.1581,"price":842.112}],"perIn3":0.4588,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","natural":"black","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":35.16},{"in3":414.2571,"price":168.108},{"in3":2071.2854,"price":683.388}],"perIn3":0.4058,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","natural":"white","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":29.928},{"in3":414.2571,"price":145.044},{"in3":2071.2854,"price":602.868}],"perIn3":0.3501,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","natural":"amber","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":32.388}],"perIn3":0.645,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","natural":"amber","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":32.46},{"in3":376.5973,"price":166.524},{"in3":1933.1997,"price":657.084}],"perIn3":0.4422,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","natural":"translucent","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":34.428},{"in3":426.8103,"price":175.164},{"in3":2134.0516,"price":714.012}],"perIn3":0.4104,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","natural":"translucent","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":34.788}],"perIn3":0.6862,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S10A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 10A","good":"Very soft, stretchy parts: grips, pads, wearables and squeezable pieces.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0387,"pricing":"pack","packs":[{"in3":47.0347,"price":41.088},{"in3":376.2774,"price":255.408},{"in3":1881.3869,"price":1159.836}],"perIn3":0.6788,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S20A","label":"Medium Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 20A","good":"Flexible parts that still hold their shape: seals, bumpers, covers and feet.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":47.16},{"in3":372.7933,"price":294.768},{"in3":1863.9666,"price":1221.132}],"perIn3":0.7907,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S30A","label":"Firm Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Firmer rubber parts and over-molds that hold their shape and resist tearing.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":45.636},{"in3":372.7933,"price":284.916},{"in3":1863.9666,"price":1180.632}],"perIn3":0.7643,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","natural":"white","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0471,"laborPerPart":18,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","natural":"pewter","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":12.4212,"laborPerPart":45,"moldPerIn3":0.7034,"moldSmoothPerIn3":0.7034}],"version":"03.06.006"}</script>
+<script type="application/json" id="pricing">{"priceVersion":"006","asOf":"2026-12-11","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":65,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6,"perIn3":0.12},"sla":{"fixed":9.6,"perIn3":0.492},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","natural":"white","swatch":"#f3f3ef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":29.628},{"in3":386.6399,"price":149.844},{"in3":1933.1997,"price":589.596}],"perIn3":0.3876,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","natural":"white","swatch":"#f5f5f2","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":34.788},{"in3":215.9158,"price":99.072},{"in3":2159.1581,"price":842.112}],"perIn3":0.4588,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","natural":"black","swatch":"#1d1e21","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":35.16},{"in3":414.2571,"price":168.108},{"in3":2071.2854,"price":683.388}],"perIn3":0.4058,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","natural":"white","swatch":"#ebe6d8","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":29.928},{"in3":414.2571,"price":145.044},{"in3":2071.2854,"price":602.868}],"perIn3":0.3501,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","natural":"amber","swatch":"#c8913f","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":32.388}],"perIn3":0.645,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","natural":"amber","swatch":"#c27a22","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":32.46},{"in3":376.5973,"price":166.524},{"in3":1933.1997,"price":657.084}],"perIn3":0.4422,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","natural":"translucent","swatch":"#e4e9ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":34.428},{"in3":426.8103,"price":175.164},{"in3":2134.0516,"price":714.012}],"perIn3":0.4104,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","natural":"translucent","swatch":"#dfe3e1","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":34.788}],"perIn3":0.6862,"laborPerPart":1.8,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S10A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 10A","good":"Very soft, stretchy parts: grips, pads, wearables and squeezable pieces.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0387,"pricing":"pack","packs":[{"in3":47.0347,"price":41.088},{"in3":376.2774,"price":255.408},{"in3":1881.3869,"price":1159.836}],"perIn3":0.6788,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S20A","label":"Medium Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 20A","good":"Flexible parts that still hold their shape: seals, bumpers, covers and feet.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":47.16},{"in3":372.7933,"price":294.768},{"in3":1863.9666,"price":1221.132}],"perIn3":0.7907,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-S30A","label":"Firm Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Firmer rubber parts and over-molds that hold their shape and resist tearing.","natural":"translucent","swatch":"#eceeef","moldLife":65,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":45.636},{"in3":372.7933,"price":284.916},{"in3":1863.9666,"price":1180.632}],"perIn3":0.7643,"laborPerPart":9,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","natural":"white","swatch":"#f2f0ea","moldLife":65,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0471,"laborPerPart":18,"moldPerIn3":0.4167,"moldSmoothPerIn3":0.6649},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","natural":"pewter","swatch":"#a9adb3","moldLife":40,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":12.4212,"laborPerPart":45,"moldPerIn3":0.7034,"moldSmoothPerIn3":0.7034}],"version":"03.07.006"}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -923,7 +908,7 @@ const DYES = [
   const num=(n,d=2)=>isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
   const IN_VIEWER=!!(window.claude&&window.claude.use);
   const CC_PER_IN3=16.387064, G_PER_LB=453.59237;
-  const SHOP=/^\/shop(\/|\/index\.html)?$/i.test(location.pathname)||/^#shop$/i.test(location.hash); // estimator.vitrusresearch.com/shop/ (or #shop)
+
 
   const S={step:0,scene:"softbox",lookMat:null,repeat:false,invoice:"",file:null,qty:25,mat:MATERIALS[0].pn,cmode:"natural",dye:"black",custom:"#18626d",finish:"matte",surface:"std",
     ship:SHIP.pickup?"pickup":"ground",up:"auto",qno:"",sent:false,busy:false};
@@ -1252,6 +1237,9 @@ const DYES = [
       if(onFrame) onFrame();
     }
     /* render once at a set pixel ratio and hand back a copy (for the saved picture) */
+    /* the part at the starting 3/4 view (Z up), centered, rendered once at k x into a copy; the live view is untouched */
+    function shot(k,lk){const s={Q,zoom,pan:pan.slice(),look}; Q=homeQ(); zoom=1.3; pan=[0,0]; if(lk) look={...look,...lk};
+      const c=snap(k); Q=s.Q; zoom=s.zoom; pan=s.pan; look=s.look; return c;}
     function snap(k){cancelAnimationFrame(raf); dprO=k; frame(); const c=document.createElement("canvas"); c.width=cv.width; c.height=cv.height;
       c.getContext("2d").drawImage(cv,0,0); dprO=0; frame(); return c;}
     /* SolidWorks-style view: drag (left or middle button) orbits freely about the screen axes, so any side can
@@ -1299,9 +1287,9 @@ const DYES = [
       for(const sx of [-1,1]) for(const sy of [-1,1]) for(const sz of [-1,1]){const p=[sx*e[0],sy*e[1],sz*e[2]], v=vmul(Qm,p);
         const X=(v[0]*SXl+pan[0]+1)/2*r.width, Y=(1-(v[1]*SYl+pan[1]))/2*r.height; x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);}
       return {x0,x1,y0,y1};}
-    return {draw,set(l){look={...look,...l};draw();},bounds,snap,canvas:cv,viewZ:i=>(Q||homeQ())[2][i]};
+    return {draw,set(l){look={...look,...l};draw();},bounds,snap,shot,canvas:cv,viewZ:i=>(Q||homeQ())[2][i]};
   }
-  const v1=makeView($("cv1"),()=>GEO), v2=makeView($("cv2"),()=>GEO,()=>paintStage());
+  const v1=makeView($("cv1"),()=>GEO), v2=makeView($("cv2"),()=>GEO,()=>paintStage()), vP=makeView($("cvPdf"),()=>GEO);
 
   // ---------- part geometry ----------
   const stlVol=()=>!stl?0:stl.sel==="all"?stl.union:Math.abs(stl.bodies[+stl.sel].signed);
@@ -1565,7 +1553,7 @@ const DYES = [
     if(Math.max(...d)<0.15) notes.push(["warn","This looks very small. If the part is bigger than shown, the file is probably in different units; change the units above."]);
     $("meshNote").innerHTML=notes.map(([c,t])=>`<div class="info ${c}">${esc(t)}</div>`).join("");
   }
-  function geomChanged(){GEO=buildGeo(); SHOPGEO=null; MESH=null; v1.draw(); v2.draw(); if(SHOP) v3.draw();}
+  function geomChanged(){GEO=buildGeo(); MESH=null; v1.draw(); v2.draw();}
   function readFile(f){
     if(!f) return;
     if(!MESH_EXT.test(f.name)){$("dropTitle").textContent="That file type isn't supported";$("dropSub").textContent="Use STL, 3MF, OBJ, PLY or GLB";return;}
@@ -1577,7 +1565,7 @@ const DYES = [
         stl={name:f.name,raw,...condense(raw)}; S.file=f; packPart();
         $("dropTitle").textContent=f.name; $("dropSub").textContent="Drop or click to use a different file";
         $("sizeOk").checked=false; geomChanged(); setInspect();}
-      catch(e){stl=null;S.file=null;GEO=null;SHOPGEO=null;$("dropTitle").textContent="Couldn't read "+f.name;$("dropSub").textContent=/supported|separate|unzip/.test(e.message)?e.message:"Try exporting it again as STL or 3MF";}
+      catch(e){stl=null;S.file=null;GEO=null;$("dropTitle").textContent="Couldn't read "+f.name;$("dropSub").textContent=/supported|separate|unzip/.test(e.message)?e.message:"Try exporting it again as STL or 3MF";}
       showSize(); refresh();
     },20);
     rd.readAsArrayBuffer(f);
@@ -1593,7 +1581,7 @@ const DYES = [
   document.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&S.step===0)readFile(f);});
   $("units").addEventListener("change",()=>{
     if(stl){Object.assign(stl,condense(stl.raw)); packPart(); geomChanged();} // the 0.08 mm grid is in millimeters, so redo it for the new units
-    $("sizeOk").checked=false;SHOPGEO=null;showSize();refresh();});
+    $("sizeOk").checked=false;showSize();refresh();});
   $("body").addEventListener("change",e=>{if(!stl)return;stl.sel=e.target.value;geomChanged();$("sizeOk").checked=false;showSize();refresh();});
   $("sizeOk").addEventListener("change",refresh);
   /* Quantity: one value, editable on every step (each .js-qty box shows it). Any quantity from 1 is allowed;
@@ -1613,7 +1601,7 @@ const DYES = [
   $("moldNote").textContent=PRICING.moldPolicy==="line"?"Silicone molds are made for your part and listed on the estimate.":PRICING.moldPolicy==="built-in"?"Silicone molds are made for your part; their cost is included in the price per casting.":"Silicone molds are made for your part and included at no charge.";
 
   // ---------- step 2: materials ----------
-  /* Feel is the main filter, environment second. Base color never removes an option; a mismatch is flagged to the shop. */
+  /* Feel is the main filter, environment second. Base color never removes an option; a mismatch is flagged to Vitrus. */
   const FEEL={rigid:0,semi:1,flex:2}, FEELN={rigid:"rigid",semi:"semi-rigid",flex:"flexible"};
   const BASEN={white:"white",black:"black",clear:"clear/translucent",metal:"metal"};
   /* Color classes: "any" = light opaque base, dyes give solid colors; "tint" = clear or translucent base, dyes give
@@ -1820,7 +1808,7 @@ const DYES = [
     const img=document.querySelector(".stage .mark"), lw=Math.min(W*0.19,380), lh=lw*(img.naturalHeight/img.naturalWidth||0.38), px=lw*0.07, x=W*0.022, y=H-H*0.032-lh-px*2;
     g.save(); g.shadowColor="rgba(0,0,0,.35)"; g.shadowBlur=8*k; g.shadowOffsetY=2*k; g.drawImage(img,x+px,y+px,lw,lh); g.restore();
     const name=(stl&&S.file?S.file.name.replace(MESH_EXT,""):"part").replace(/[^\w.-]+/g,"-");
-    out.toBlob(bl=>{const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=`${name}-vitrus-preview.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
+    out.toBlob(bl=>{saveBlob(`${name}-vitrus-preview.png`,bl).catch(()=>{});},"image/png");
   });
 
   // ---------- color + summary ----------
@@ -1951,7 +1939,7 @@ const DYES = [
       ...q.lines.map(l=>`${l.item}: ${l.qty} x ${cell(l,l.each)} = ${l.tbd?"TBD":(l.incl||l.free)?"$0.00":usd(l.amt)}`),
       `Estimated total: ${usd(q.total)}`].join("\n");
   }
-  /* ---------- part file for the shop: a small 3MF review copy ----------
+  /* ---------- part file for Vitrus: a small 3MF review copy ----------
      The customer's STL is usually too big to email (kept under 3 MB so the send finishes in seconds), so the page makes
      a compact 3MF: shared corner points instead of repeated ones, coordinates rounded to 0.01 mm, zipped.
      Files that would still be over the limit are simplified for review only; the full file is requested after approval.
@@ -2047,7 +2035,7 @@ const DYES = [
           :`Condensed to a 0.08 mm grid: ${f.tris.toLocaleString()} of ${f.origTris.toLocaleString()} triangles kept. Original: ${stl.name}, ${num(S.file?S.file.size/1e6:0,1)} MB.`)};
     }catch(e){return {send:false,note:`Couldn't prepare the part file (${e.message}); ask the customer for it.`};}
   }
-  /* PDF copy of the receipt for the shop's email. The receipt on screen is redrawn onto a canvas in the
+  /* PDF copy of the receipt for Vitrus's email. The receipt on screen is redrawn onto a canvas in the
      brand fonts (text read straight from it, so it matches what the customer saw), then a tiny writer wraps
      that JPEG in a one-page PDF 4.5 in wide, like the printed receipt. No outside libraries. */
   function pdfFromJpeg(jpg,w,h){
@@ -2065,6 +2053,12 @@ const DYES = [
     push(`trailer\n<< /Size 6 /Root 1 0 R /Info << /Title (${S.qno}) /Producer (Vitrus estimator ${VERSION}) >> >>\nstartxref\n${xref}\n%%EOF\n`);
     return new Blob(parts,{type:"application/pdf"});
   }
+  function partPicture(){
+    if(!GEO) return null;
+    try{const m=matById(S.mat), c=colorInfo(m);
+      return vP.shot(2,{color:c.hex,finish:S.finish,kind:m.base==="metal"?"metal":m.base==="clear"?"clear":"plastic",env:[1,1,1],hdr:envFor("softbox"),clip:[0,0,1,99]});}
+    catch(e){return null;}
+  }
   async function estimatePdf(){
     const K=3, Wc=300, pad=14, FB='"Josefin Sans","Segoe UI",sans-serif', FD='"Noto Serif","Noto Serif Condensed",Georgia,serif';
     const txt=el=>el?el.textContent.replace(/\s+/g," ").trim():"";
@@ -2074,6 +2068,7 @@ const DYES = [
     const fine=[...$("paper").querySelectorAll(".bodyq > p.fine")].map(p=>({t:p.innerText.split("\n").map(s=>s.replace(/\s+/g," ").trim()).filter(Boolean),q:p.classList.contains("quiet"),c:p.classList.contains("rfoot")}));
     const logo=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=document.querySelector("#paper .lh img").src;});
     if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const pic=partPicture();
     const cv=document.createElement("canvas"), g=cv.getContext("2d");
     const font=(w,px,fam)=>{g.font=`${w} ${px}px ${fam}`;try{g.fontStretch=fam===FD?"extra-condensed":"normal";}catch(e){}};
     const wrap=(s,maxW)=>{const out=[];let line="";s.split(" ").forEach(w=>{const t=line?line+" "+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;});if(line)out.push(line);return out;};
@@ -2090,6 +2085,8 @@ const DYES = [
           y+=13*Math.max(1,lines.length)+2;});
         sep();};
       const sep=(dash=true)=>{if(on){g.strokeStyle="#b9c0ca";g.lineWidth=.8;g.setLineDash(dash?[3,2]:[]);g.beginPath();g.moveTo(pad,y-4);g.lineTo(Wc-pad,y-4);g.stroke();g.setLineDash([]);}y+=10;};
+      if(pic){const pw=Wc-2*pad, ph=pw*pic.height/pic.width; if(on){g.fillStyle="#f3f5f7";g.fillRect(pad,y-6,pw,ph);g.drawImage(pic,pad,y-6,pw,ph);
+          g.font=`400 8px ${FB}`;g.fillStyle="#6b7686";g.textAlign="right";g.fillText("Your part as ordered · colors approximate",Wc-pad-4,y-6+ph-5);g.textAlign="left";} y+=ph+8;}
       kv(pairs("qPart")); kv(pairs("qFor"));
       rows.forEach(([n,sub,amt])=>{font(600,11,FB);const aw=g.measureText(amt).width;const nl=wrap(n,Wc-2*pad-aw-10);
         nl.forEach((l,k)=>{if(on){g.fillStyle="#0F1623";g.fillText(l,pad,y+k*13);}});if(on){g.textAlign="right";g.fillText(amt,Wc-pad,y);g.textAlign="left";}
@@ -2257,70 +2254,19 @@ const DYES = [
     btn.disabled=false;
   }
   $("send").addEventListener("click",send);
-  // Save the same PDF the shop received (drawn from the estimate on screen); the browser's print dialog only as a fallback
+  async function saveBlob(name,blob){
+    
+    const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  // Save the same PDF Vitrus received (drawn from the estimate on screen); the browser's print dialog only as a fallback
   $("print").addEventListener("click",async()=>{
     const b=$("print"); b.disabled=true;
-    try{const pdf=await estimatePdf(), url=URL.createObjectURL(pdf), a=document.createElement("a");
-      a.href=url; a.download=`${S.qno}.pdf`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);}
-    catch(e){window.print();}
+    try{await saveBlob(`${S.qno}.pdf`,await estimatePdf());}
+    catch(e){if(!(e&&e.code)) window.print();}
     finally{b.disabled=false;}
   });
 
-  // ---------- shop view (estimator.vitrusresearch.com/shop/, or #shop on any copy) ----------
-  let SHOPGEO=null;
-  function circle(cx,cy,z0,z1,r,seg){ // a cylinder as lines: two rings and four uprights
-    const L=[],pt=(a,z)=>[cx+r*Math.cos(a),cy+r*Math.sin(a),z];
-    for(let i=0;i<seg;i++){const a=i/seg*2*Math.PI,b=(i+1)/seg*2*Math.PI;L.push(pt(a,z0),pt(b,z0),pt(a,z1),pt(b,z1));}
-    for(let i=0;i<4;i++){const a=i/4*2*Math.PI;L.push(pt(a,z0),pt(a,z1));}
-    return L;
-  }
-  function buildShop(){
-    if(!stl) return null;
-    const mc=moldCalc(Math.max(1,S.qty||1)), D=mc.design, s=inPerUnit(), H=D.dims[2];
-    const map=(x,y,z)=>D.toMold(x*s,y*s,z*s);
-    const bx=mc.box.x/2, by=mc.box.y/2, zb=-MOLD.floorIn, zt=H+MOLD.topIn, ztop=zt+GATING.sprueExtraIn;
-    const center=[0,0,(zb+ztop)/2], R=Math.hypot(mc.box.x,mc.box.y,ztop-zb)/2||1;
-    const keep=keepTris(), tri={D:triBuffer(stl.P,stl.T,keep,map,center,R),n:keep.length*3};
-    const toBuf=pts=>{const B=new Float32Array(pts.length*6);pts.forEach((p,i)=>{B[i*6]=(p[0]-center[0])/R;B[i*6+1]=(p[1]-center[1])/R;B[i*6+2]=(p[2]-center[2])/R;B[i*6+5]=1;});return B;};
-    const c=[[-bx,-by],[bx,-by],[bx,by],[-bx,by]], boxL=[];
-    for(let i=0;i<4;i++){const a=c[i],n=c[(i+1)%4];boxL.push([a[0],a[1],zb],[n[0],n[1],zb],[a[0],a[1],zt],[n[0],n[1],zt],[a[0],a[1],zb],[a[0],a[1],zt]);}
-    // the parting plane: where the two halves split, drawn as a rectangle through the box (perpendicular to the pull direction)
-    const pd=D.partingDir, pl=Math.hypot(pd[0],pd[1])||1, nx=pd[0]/pl, ny=pd[1]/pl, tx=-ny, ty=nx, ext=Math.hypot(bx,by);
-    const clip=(t)=>[tx*t,ty*t];
-    const p1=clip(-ext),p2=clip(ext), plane=[[...p1,zb],[...p2,zb],[...p2,zb],[...p2,zt],[...p2,zt],[...p1,zt],[...p1,zt],[...p1,zb]].map(p=>[Math.max(-bx,Math.min(bx,p[0])),Math.max(-by,Math.min(by,p[1])),p[2]]);
-    const sp=D.sprue, sprue=circle(sp[0],sp[1],sp[2],ztop,GATING.sprueDiaIn/2,18);
-    const vents=[]; D.vents.forEach(v=>vents.push(...circle(v.p[0],v.p[1],v.p[2],zt+GATING.ventExtraIn,GATING.ventDiaIn/2,12)));
-    return {tri,lines:[{D:toBuf(boxL),col:"#4a7fb5"},{D:toBuf(plane),col:"#8fb3d9"},{D:toBuf(D.parting),col:"#1f9d55"},{D:toBuf(sprue),col:"#e07a1f"},{D:toBuf(vents),col:"#c0392b"}],ver:Math.random(),mc};
-  }
-  const v3=SHOP?makeView($("cv3"),()=>{if(!SHOPGEO) SHOPGEO=buildShop(); return SHOPGEO;}):null;
-  function renderShop(){
-    if(!SHOP) return;
-    $("shop").hidden=false; document.body.classList.add("shop-on");
-    if(!stl){$("shopKv").innerHTML="<dt>Part</dt><dd>Upload an STL</dd>";return;}
-    const m=matById(S.mat), p=price(m,S.ship), mc=p.mc;
-    v3.set({color:colorInfo(m).hex,finish:"satin"});
-    const fl=flags(m);
-    $("shopKv").innerHTML=`
-      <dt>Orientation</dt><dd>${S.up==="pour"?`Pour-optimized · tilted ${num(mc.design.tilt,0)}° off the nearest file axis`:S.up==="auto"?"Shortest side up":`${AX[+S.up]} up`}</dd>
-      <dt>Air pockets</dt><dd>${mc.design.vents.filter(v=>!v.extra).length} pocket${mc.design.vents.filter(v=>!v.extra).length===1?"":"s"} to vent · ${mc.vents} vent${mc.vents===1?"":"s"} total · ${num(mc.design.ceil*100,0)}% of the surface is flat ceiling</dd>
-      <dt>Casting box</dt><dd>${num(mc.box.x,2)} × ${num(mc.box.y,2)} × ${num(mc.box.z,2)} in · ${num(mc.boxIn3,1)} in³</dd>
-      <dt>Surface</dt><dd>${p.smooth?"Smooth · SLA master · tin-cure rubber":"Standard · FDM master · standard rubber"}</dd>
-      <dt>Rubber / mold</dt><dd>${num(mc.silIn3,1)} in³</dd>
-      <dt>Tooling</dt><dd>${mc.molds} mold${mc.molds>1?"s":""} (${m.moldLife} pulls each) + master · sell ${usd(p.moldSell)} · ${esc(PRICING.moldPolicy)}${p.smooth?` · smooth extra ${usd(p.smoothExtra)}`:""}</dd>
-      <dt>Sprue + vents</dt><dd>${num(mc.gateIn3,3)} in³ per casting (${num(mc.gateIn3/Math.max(mc.partIn3,1e-9)*100,0)}% of part)</dd>
-      <dt>Charged / casting</dt><dd>${num(p.chargeIn3Each,3)} in³${m.gateRecovery?` (${Math.round(m.gateRecovery*100)}% gate recovery)`:""}</dd>
-      <dt>Resin</dt><dd>${p.pack?p.cv.list.map(([k,n])=>`${n} × ${num(k.in3,0)} in³ pack`).join(" + "):"by volume"} · ${num(p.need,1)} in³ needed · ${usd(p.matPrice)}</dd><dt>Pour/cure</dt><dd>${usd(p.laborPrice)} · covers up to ${isFinite(p.cap)?p.cap:"—"} castings${p.large?" · LARGE ORDER":""}</dd>
-      <dt>Price (goods)</dt><dd>${usd(p.goods)}${p.minAdj>0.004?` incl. ${usd(p.minAdj)} minimum`:""}</dd>
-      <dt>Shipping</dt><dd>${p.sq.box.n} × ${p.sq.box.d.join("×")} in · ${num(p.shipLb,2)} lb · billed ${p.sq.bill} lb · zone ${p.sq.zone} · GA ${usd(p.shipOpts.ground)} · PM ${usd(p.shipOpts.expedited)}${p.sq.big?" · OVERSIZE CHECK":""}</dd>
-      <dt>Version</dt><dd>${esc(VERSION)} · price file ${esc(PRICING.asOf)}</dd>
-      ${fl.length?`<dt>Follow up</dt><dd style="font-weight:400;color:#a4271a">${esc(fl.join(" · "))}</dd>`:""}`;
-  }
-  if(SHOP){
-    $("shopUp").addEventListener("change",e=>{S.up=e.target.value;SHOPGEO=null;refresh();});
-    $("shopPour").addEventListener("click",()=>{const b=$("shopPour");b.disabled=true;b.textContent="Finding the best pour…";
-      setTimeout(()=>{S.up="pour";$("shopUp").value="pour";SHOPGEO=null;refresh();b.disabled=false;b.textContent="Reorient to pour";},30);});
-  }
-
+  
   // ---------- loader: the cast-logo close, retimed to the wait ----------
   const LOADER_MS=3000;
   function playLoader(msg){
@@ -2379,11 +2325,12 @@ const DYES = [
     }
     if(S.step===3) renderQuote();
     syncQty();
-    renderShop();
+    
     document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("on",i===S.step);s.classList.toggle("done",i<S.step);});
     $("back").disabled=S.step===0||S.busy;
     $("send").textContent=S.revised?"Update estimate and send":"Send & save estimate";
     $("next").hidden=S.step===3; $("send").hidden=S.step!==3; $("consent").hidden=S.step!==3; $("print").hidden=S.step!==3||!S.sent;
+    
     $("next").disabled=!canNext()||S.busy;
     const qtyMsg="";
     $("cmdNote").textContent=S.step===3?(S.sent?(S.deliv==="pending"?`Sent as ${S.qno} · finishing delivery, keep this page open`:S.deliv==="done"?`Delivered as ${S.qno}`:`Sent as ${S.qno}`):S.qno):(qtyMsg||(canNext()?"":CMD[S.step]));
