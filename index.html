@@ -1539,7 +1539,7 @@ const DYES = [
     const qty=Math.max(1,qOverride||S.qty||1), mc=moldCalc(qty,m);
     const chargeIn3Each=mc.partIn3+mc.gateIn3*(1-(m.gateRecovery||0)), need=chargeIn3Each*qty;
     const pack=m.pricing==="pack", cv=pack?cover(need,m.packs):null;
-    // hole cuts (MoldShop): each unpinned through hole is cut every demold, at the worksheet's minutes per cut
+    // hole cuts: a custom mold can list through holes cut every demold, priced per cut by the price file
     const cutsEach=mc.custom&&mc.design&&mc.design.cuts||0, cutPrice=cutsEach*((PRICING.holeCut&&PRICING.holeCut.sellEach)||0)*qty;
     const matPrice=pack?cv.price:need*(m.perIn3||0), laborPrice=(m.laborPerPart||0)*qty+cutPrice;
     // capacity of what's already paid for: castings the packs hold, and castings the molds allow
