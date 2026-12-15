@@ -544,10 +544,10 @@ input[type=range]{width:100%;accent-color:#18626D}
       <p class="fine" style="margin:-4px 0 12px">Only upload designs you own or have permission to share. If the part is confidential, don't upload it yet: email Inquire@VitrusResearch.com and we'll put an NDA in place first.</p>
       <div class="cols">
         <div>
-          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a 3D file">
-            <div><b id="dropTitle">Drop a 3D file here</b><br><small id="dropSub">or click to browse · STL, 3MF, OBJ, PLY, GLB</small></div>
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose 3D files">
+            <div><b id="dropTitle">Drop 3D files here</b><br><small id="dropSub">or click to browse · STL, 3MF, OBJ, PLY, GLB · several files are cast together as one set</small></div>
           </div>
-          <input type="file" id="file" accept=".stl,.3mf,.obj,.ply,.glb,.gltf,model/stl,application/sla,model/3mf" hidden>
+          <input type="file" id="file" multiple accept=".stl,.3mf,.obj,.ply,.glb,.gltf,model/stl,application/sla,model/3mf" hidden>
           <div class="view" style="margin-top:12px">
             <canvas id="cv1" aria-label="3D view of your part"></canvas>
             <div class="empty" id="empty1">Your part will appear here.</div>
@@ -875,7 +875,7 @@ input[type=range]{width:100%;accent-color:#18626D}
   window.closeTick(0);
 })();
 </script>
-<script type="application/json" id="pricing">{"priceVersion":"011","asOf":"2026-12-14","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":35,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.5,"perIn3":0.13},"sla":{"fixed":10.4,"perIn3":0.533},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"holeCut":{"minEach":5,"sellEach":13.5417},"qtyCurve":[[3,0],[10,2],[25,5],[50,9],[100,15]],"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","natural":"white","swatch":"#f3f3ef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":32.097},{"in3":386.6399,"price":162.331},{"in3":1933.1997,"price":638.729}],"perIn3":0.4199,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","natural":"white","swatch":"#f5f5f2","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":37.687},{"in3":215.9158,"price":107.328},{"in3":2159.1581,"price":912.288}],"perIn3":0.4971,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","natural":"black","swatch":"#1d1e21","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":38.09},{"in3":414.2571,"price":182.117},{"in3":2071.2854,"price":740.337}],"perIn3":0.4396,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","natural":"white","swatch":"#ebe6d8","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":32.422},{"in3":414.2571,"price":157.131},{"in3":2071.2854,"price":653.107}],"perIn3":0.3793,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","natural":"amber","swatch":"#c8913f","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":35.087}],"perIn3":0.6988,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","natural":"amber","swatch":"#c27a22","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":35.165},{"in3":376.5973,"price":180.401},{"in3":1933.1997,"price":711.841}],"perIn3":0.479,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","natural":"translucent","swatch":"#e4e9ea","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":37.297},{"in3":426.8103,"price":189.761},{"in3":2134.0516,"price":773.513}],"perIn3":0.4446,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","natural":"translucent","swatch":"#dfe3e1","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":37.687}],"perIn3":0.7434,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S10A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 10A","good":"Very soft, stretchy parts: grips, pads, wearables and squeezable pieces.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0387,"pricing":"pack","packs":[{"in3":47.0347,"price":44.512},{"in3":376.2774,"price":276.692},{"in3":1881.3869,"price":1256.489}],"perIn3":0.7353,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S20A","label":"Medium Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 20A","good":"Flexible parts that still hold their shape: seals, bumpers, covers and feet.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":51.09},{"in3":372.7933,"price":319.332},{"in3":1863.9666,"price":1322.893}],"perIn3":0.8566,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S30A","label":"Firm Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Firmer rubber parts and over-molds that hold their shape and resist tearing.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":49.439},{"in3":372.7933,"price":308.659},{"in3":1863.9666,"price":1279.018}],"perIn3":0.828,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","natural":"white","swatch":"#f2f0ea","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0511,"laborPerPart":48.75,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","natural":"pewter","swatch":"#a9adb3","moldLife":20,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.4563,"laborPerPart":94.7917,"moldPerIn3":0.7621,"moldSmoothPerIn3":0.7621}],"version":"03.19.011"}</script>
+<script type="application/json" id="pricing">{"priceVersion":"011","asOf":"2026-12-14","format":"vitrus-pricing-2","moldPolicy":"built-in","setupFee":12,"standardColorFee":15,"customColorFee":50,"minOrderTotal":15,"minQty":3,"reviewOver":35,"connectUrl":"https://www.VitrusResearch.com/connect","shipping":{"pickup":true,"groundBase":12,"groundPerLb":0.85,"expeditedFactor":2.2,"packagingPct":20,"freeGroundOver":0},"mold":{"wallIn":0.75,"floorIn":0.75,"topIn":0.75},"master":{"fdm":{"fixed":6.5,"perIn3":0.13},"sla":{"fixed":10.4,"perIn3":0.533},"smoothChargeWhenFree":true},"gating":{"sprueDiaIn":0.375,"sprueExtraIn":0.75,"vents":2,"ventDiaIn":0.125,"ventExtraIn":0.8},"holeCut":{"minEach":5,"sellEach":13.5417},"qtyCurve":[[3,0],[10,2],[25,5],[50,9],[100,15]],"materials":[{"pn":"VR-U70W","label":"General Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Shore 70D","good":"General-purpose rigid parts: enclosures, brackets, covers.","natural":"white","swatch":"#f3f3ef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":32.097},{"in3":386.6399,"price":162.331},{"in3":1933.1997,"price":638.729}],"perIn3":0.4199,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U75W-180","label":"Detail Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":180,"base":"white","dye":true,"hard":"Shore 75D","good":"Fine detail; handles warm spaces up to 180 \u00b0F.","natural":"white","swatch":"#f5f5f2","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":37.687},{"in3":215.9158,"price":107.328},{"in3":2159.1581,"price":912.288}],"perIn3":0.4971,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U80K-250","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":250,"base":"black","dye":false,"hard":"Shore 80D","good":"Deep black all the way through; up to 250 \u00b0F.","natural":"black","swatch":"#1d1e21","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":38.09},{"in3":414.2571,"price":182.117},{"in3":2071.2854,"price":740.337}],"perIn3":0.4396,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U80N-263","label":"Heat Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":263,"base":"white","dye":true,"hard":"Shore 80D","good":"Near engines and heat sources; up to 263 \u00b0F after a heat cure.","natural":"white","swatch":"#ebe6d8","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":55.2343,"price":32.422},{"in3":414.2571,"price":157.131},{"in3":2071.2854,"price":653.107}],"perIn3":0.3793,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U65A-200","label":"Tough Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":200,"base":"clear","dye":true,"hard":"Shore 65D","good":"Less brittle than harder plastics; up to 200 \u00b0F.","natural":"amber","swatch":"#c8913f","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":50.213,"price":35.087}],"perIn3":0.6988,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U72C","label":"Clear Rigid","process":"Urethane","feel":"rigid","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 72D","good":"See-through or tinted parts.","natural":"amber","swatch":"#c27a22","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":47.7023,"price":35.165},{"in3":376.5973,"price":180.401},{"in3":1933.1997,"price":711.841}],"perIn3":0.479,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U45T","label":"Bendable Semi-Rigid","process":"Urethane","feel":"semi","outdoor":false,"heat":0,"base":"clear","dye":true,"hard":"Shore 45D","good":"Bends without breaking: clips, covers, bumpers.","natural":"translucent","swatch":"#e4e9ea","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0379,"pricing":"pack","packs":[{"in3":52.7236,"price":37.297},{"in3":426.8103,"price":189.761},{"in3":2134.0516,"price":773.513}],"perIn3":0.4446,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-U70A","label":"Tear-Resistant Rubber","process":"Urethane","feel":"flex","outdoor":false,"heat":170,"base":"clear","dye":true,"hard":"Shore 70A","good":"Rubbery and tear resistant: gaskets, grips, feet.","natural":"translucent","swatch":"#dfe3e1","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0376,"pricing":"pack","packs":[{"in3":50.6958,"price":37.687}],"perIn3":0.7434,"laborPerPart":13.5417,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S10A","label":"Soft Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 10A","good":"Very soft, stretchy parts: grips, pads, wearables and squeezable pieces.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0387,"pricing":"pack","packs":[{"in3":47.0347,"price":44.512},{"in3":376.2774,"price":276.692},{"in3":1881.3869,"price":1256.489}],"perIn3":0.7353,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S20A","label":"Medium Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 20A","good":"Flexible parts that still hold their shape: seals, bumpers, covers and feet.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":51.09},{"in3":372.7933,"price":319.332},{"in3":1863.9666,"price":1322.893}],"perIn3":0.8566,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-S30A","label":"Firm Silicone","process":"Silicone","feel":"flex","outdoor":true,"heat":200,"base":"white","dye":true,"hard":"Shore 30A","good":"Firmer rubber parts and over-molds that hold their shape and resist tearing.","natural":"translucent","swatch":"#eceeef","moldLife":45,"gateRecovery":0,"lbPerIn3":0.039,"pricing":"pack","packs":[{"in3":46.5992,"price":49.439},{"in3":372.7933,"price":308.659},{"in3":1863.9666,"price":1279.018}],"perIn3":0.828,"laborPerPart":21.6667,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-P1W","label":"Decorative Plaster","process":"Plaster","feel":"rigid","outdoor":false,"heat":0,"base":"white","dye":true,"hard":"Plaster","good":"Decorative pieces, displays and models for indoor use.","natural":"white","swatch":"#f2f0ea","moldLife":45,"gateRecovery":0,"lbPerIn3":0.0372,"pricing":"volume","packs":[],"perIn3":0.0511,"laborPerPart":48.75,"moldPerIn3":0.4514,"moldSmoothPerIn3":0.7203},{"pn":"VR-M1","label":"Cast Pewter","process":"Metal","feel":"rigid","outdoor":true,"heat":400,"base":"metal","dye":false,"hard":"Lead-free pewter","good":"Heavy, polished metal: charms, badges, hardware.","natural":"pewter","swatch":"#a9adb3","moldLife":20,"gateRecovery":0.9,"lbPerIn3":0.263,"pricing":"volume","packs":[],"perIn3":13.4563,"laborPerPart":94.7917,"moldPerIn3":0.7621,"moldSmoothPerIn3":0.7621}],"version":"03.20.011"}</script>
 <script>
 /* ======================================================================
    Vitrus Research instant casting estimate (non-binding).
@@ -1623,15 +1623,51 @@ const DYES = [
     rd.readAsArrayBuffer(f);
     return finished;
   }
+  /* Several files at once: read each, bring them to one unit, and lay them out as one part (a set cast together). The
+     grid is as square as the count allows (columns = ceil(sqrt(n))); each column is as wide as its widest part and each
+     row as deep as its deepest; parts sit centered in their cells, standing on the floor. The gap between cells is 10%
+     of the smallest side of the bounding box of the smallest part (by box volume). */
+  function stlBinary(P){ // triangles (9 numbers each) -> binary STL
+    const n=P.length/9, b=new ArrayBuffer(84+n*50), v=new DataView(b); v.setUint32(80,n,true);
+    for(let t=0;t<n;t++){const o=84+t*50+12; for(let j=0;j<9;j++) v.setFloat32(o+j*4,P[t*9+j],true);}
+    return b;
+  }
+  async function readFiles(list){
+    const fs=[...(list||[])].filter(Boolean); if(fs.length<=1) return readFile(fs[0]);
+    const bad=fs.find(f=>!MESH_EXT.test(f.name));
+    if(bad){$("dropTitle").textContent=`${bad.name} isn't a supported file type`;$("dropSub").textContent="Use STL, 3MF, OBJ, PLY or GLB";return;}
+    $("dropTitle").textContent=`Reading and arranging ${fs.length} files…`;
+    const meshes=[];
+    for(const f of fs){try{meshes.push({f,...await readMesh(f,await f.arrayBuffer())});}
+      catch(e){stl=null;S.file=null;GEO=null;$("dropTitle").textContent="Couldn't read "+f.name;$("dropSub").textContent="Try exporting it again as STL or 3MF, or leave it out";showSize();refresh();return;}}
+    const hasU=u=>u&&[...$("units").options].some(o=>o.value===u);
+    const unit=(meshes.find(m=>hasU(m.unit))||{}).unit||$("units").value; $("units").value=unit;
+    const boxes=meshes.map(m=>{
+      if(hasU(m.unit)&&m.unit!==unit){const k=Math.cbrt(STL_CC[m.unit]/STL_CC[unit]); for(let i=0;i<m.P.length;i++) m.P[i]*=k;}
+      const mn=[Infinity,Infinity,Infinity], mx=[-Infinity,-Infinity,-Infinity];
+      for(let i=0;i<m.P.length;i+=3) for(let j=0;j<3;j++){const v=m.P[i+j]; if(v<mn[j]) mn[j]=v; if(v>mx[j]) mx[j]=v;}
+      return {mn,d:[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]]};});
+    const vol=b=>b.d[0]*b.d[1]*b.d[2], small=boxes.reduce((a,b)=>vol(b)<vol(a)?b:a), pad=0.1*Math.min(...small.d);
+    const n=meshes.length, cols=Math.ceil(Math.sqrt(n)), rows=Math.ceil(n/cols), cw=Array(cols).fill(0), rd=Array(rows).fill(0);
+    boxes.forEach((b,i)=>{const c=i%cols, r=Math.floor(i/cols); cw[c]=Math.max(cw[c],b.d[0]); rd[r]=Math.max(rd[r],b.d[1]);});
+    const cx=[0], ry=[0]; for(let c=1;c<cols;c++) cx[c]=cx[c-1]+cw[c-1]+pad; for(let r=1;r<rows;r++) ry[r]=ry[r-1]+rd[r-1]+pad;
+    const raw=new Float32Array(meshes.reduce((t,m)=>t+m.P.length,0)); let o=0;
+    meshes.forEach((m,i)=>{const b=boxes[i], c=i%cols, r=Math.floor(i/cols), dx=cx[c]+(cw[c]-b.d[0])/2-b.mn[0], dy=ry[r]+(rd[r]-b.d[1])/2-b.mn[1], dz=-b.mn[2];
+      for(let k=0;k<m.P.length;k+=3){raw[o++]=m.P[k]+dx; raw[o++]=m.P[k+1]+dy; raw[o++]=m.P[k+2]+dz;}});
+    const names=fs.map(f=>f.name), name=`${n} parts (${names.slice(0,3).join(", ")}${n>3?`, +${n-3} more`:""})`;
+    stl={name,raw,...prepMesh(raw)}; S.file=new File([stlBinary(raw)],`set-of-${n}-parts.stl`,{type:"model/stl"}); packPart();
+    $("dropTitle").textContent=`${n} parts, set side by side`; $("dropSub").textContent="Drop or click to use different files";
+    $("sizeOk").checked=false; geomChanged(); setInspect(); showSize(); refresh();
+  }
   const drop=$("drop");
   drop.addEventListener("click",()=>$("file").click());
   drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}});
-  $("file").addEventListener("change",e=>{readFile(e.target.files&&e.target.files[0]);e.target.value="";});
+  $("file").addEventListener("change",e=>{readFiles(e.target.files);e.target.value="";});
   ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove("over")));
-  drop.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();readFile(e.dataTransfer.files[0]);});
+  drop.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();readFiles(e.dataTransfer.files);});
   document.addEventListener("dragover",e=>e.preventDefault());
-  document.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&S.step===0)readFile(f);});
+  document.addEventListener("drop",e=>{e.preventDefault();const fs=e.dataTransfer&&e.dataTransfer.files;if(fs&&fs.length&&S.step===0)readFiles(fs);});
   $("units").addEventListener("change",()=>{
     if(stl){Object.assign(stl,prepMesh(stl.raw)); packPart(); geomChanged();} // the 0.08 mm grid is in millimeters, so redo it for the new units
     $("sizeOk").checked=false;showSize();refresh();});
@@ -1976,15 +2012,13 @@ const DYES = [
     return f;
   }
   function backendText(q){
-    const p=q.p, mc=p.mc, fl=flags(q.m);
-    return [...(fl.length?["FOLLOW UP: "+fl.join(" | ")]:[]),
-      `Surface: ${p.smooth?"SMOOTH: SLA master, tin-cure smooth mold rubber":"standard: FDM master, standard mold rubber"}; tooling sell ${usd(p.moldSell)}${p.smooth?` (smooth extra ${usd(p.smoothExtra)}, charged ${usd(p.upCharge)})`:""}`,
+    const p=q.p, mc=p.mc;
+    return [`Surface: ${p.smooth?"SMOOTH: SLA master, tin-cure smooth mold rubber":"standard: FDM master, standard mold rubber"}; tooling sell ${usd(p.moldSell)}${p.smooth?` (smooth extra ${usd(p.smoothExtra)}, charged ${usd(p.upCharge)})`:""}`,
       `Orientation: ${S.up==="pour"?`pour-optimized (tilt ${num(mc.design.tilt,0)} deg)`:S.up==="auto"?"shortest side up":AX[+S.up]+" up"}; ${mc.vents} vent(s) for air pockets`,
       `Casting box: ${num(mc.box.x,2)} x ${num(mc.box.y,2)} x ${num(mc.box.z,2)} in (${num(mc.boxIn3,1)} in3)`,
       `Mold rubber: ${num(mc.silIn3,1)} in3 per mold x ${mc.molds} (${q.m.moldLife} pulls each); mold sell ${usd(p.moldSell)} (${PRICING.moldPolicy})`,
       `Sprue + vents per casting: ${num(mc.gateIn3,3)} in3; charged material per casting ${num(p.chargeIn3Each,3)} in3${q.m.gateRecovery?` (${Math.round(q.m.gateRecovery*100)}% gate recovery)`:""}`,
       `Floor: resin ${p.pack?p.cv.list.map(([k,n])=>`${n} x ${num(k.in3,0)} in3 pack`).join(' + '):'by volume'} (${num(p.need,1)} in3 needed) ${usd(p.matPrice)}; pour/cure ${usd(p.laborPrice)}${p.qd?`; quantity curve -${num(p.qd*100,1)}% (-${usd(p.qtyOff)})`:''}; covers up to ${isFinite(p.cap)?p.cap:'-'} castings${p.large?' | LARGE ORDER: review before quoting':''}`,
-      `Estimator version: ${VERSION} (price file ${PRICING.asOf})`,
       `Shipping: ${SHIPN[S.ship]} ${usd(p.ship)}, ${planText(shipPlan(p),"x")}, ${num(shipPlan(p).lb,2)} lb packed, ${shipPlan(p).kind==="flat"?"flat rate":`billed ${shipPlan(p).bill} lb each`}, zone ${p.sq.zone}${p.sq.zoneKnown?"":" (no ZIP, assumed)"}`].join("\n");
   }
   const quoteSig=q=>quoteText(q).split("\n").slice(2).join("\n"); // the estimate itself, without its number and time
@@ -1995,6 +2029,55 @@ const DYES = [
       ...q.lines.map(l=>`${l.item}: ${l.qty} x ${cell(l,l.each)} = ${l.tbd?"TBD":(l.incl||l.free)?"$0.00":usd(l.amt)}`),
       `Estimated total: ${usd(q.total)}`].join("\n");
   }
+  /* ---------- the RFQ email (Basin notification; also the work order once printed to PDF) ----------
+     Basin's default template prints each field as a label with its value under it, in the order sent, so the order and
+     names below ARE the layout. Five names are load-bearing: estimate, total and email (Basin subject "CastRFQ -
+     {{estimate}} - {{total}}", From name {{email}}, reply-to) and estimate + Attachments (cast_filer.py). The blocks
+     are "Label: value" lines, which the shop import reads. */
+  const lbs=x=>`${num(x,x<10?2:1)} lb`;
+  function materialsText(q){ // detail: pull quantities for reading deeper (MoldShop will make the real work order)
+    const p=q.p, mc=p.mc, m=q.m, molds=mc.molds;
+    return [`Casting material: ${num(p.need,1)} in3${m.lbPerIn3?` (${lbs(p.need*m.lbPerIn3)})`:""}, sprues and vents included`,
+      ...(p.pack&&p.cv?[`Kits: ${p.cv.list.map(([k,n])=>`${n} x ${num(k.in3,0)} in3`).join(" + ")}`]:[]),
+      `Mold rubber: ${p.smooth?"smooth (tin-cure)":"standard (platinum)"}, ${num(mc.silIn3,1)} in3 per mold, ${num(mc.silIn3*molds,1)} in3 total`,
+      `Molds: ${molds} (${m.moldLife} pulls each)`,`Mold box: ${num(mc.box.x,2)} x ${num(mc.box.y,2)} x ${num(mc.box.z,2)} in`,`Vents: ${mc.vents}`,
+      `Master: ${p.smooth?"SLA print":"FDM print"}`].join("\n");
+  }
+  function attentionText(q,low,o){ // only what needs action; empty = no field
+    return [...flags(q.m).map(f=>`FOLLOW UP: ${f}`),
+      ...(S.repeat?[`Repeat order: Yes, invoice ${S.invoice}; one mold credited, verify the invoice`]:[]),
+      ...(low?[`Small order: under ${SMALL_QTY} castings`]:[]),
+      ...(o.modelMissing?[`Model: ${o.modelMissing}`]:[])].join("\n");
+  }
+  function importText(q){ // "Label: value" lines the shop import reads; nothing here is needed at a glance
+    const zip=$("cZip").value.trim();
+    return [`Part: ${stl.name}${stl.sel!=="all"?`, part ${+stl.sel+1}`:""}`,`Quantity: ${q.p.qty}`,`Material: ${q.m.pn} ${q.m.label}`,`Color: ${q.c.label}`,
+      `Finish: ${S.surface==="smooth"?"Production":"Prototype"} surface, ${FIN[S.finish]}`,`File units: ${$("units").value}`,
+      `Shipping: ${SHIPN[S.ship]}`,`Ship to ZIP: ${S.ship==="pickup"?"Pickup":zip||"not given"}`,...(S.repeat?[]:[`Repeat order: No`]),
+      `Rights: customer confirmed`,`Export control (ITAR): not controlled, customer confirmed`,`Marketing consent: yes, by submitting`,
+      `Sent from: Casting Wizard ${VERSION} (price file ${PRICING.asOf}), ${browserShort()}`].join("\n");
+  }
+  function browserShort(){ // "Edge 159 on Windows, screen 1920x1080"
+    const u=navigator.userAgent, g=(re,n)=>{const m=u.match(re); return m?`${n} ${m[1]}`:"";};
+    const b=g(/Edg\/(\d+)/,"Edge")||g(/OPR\/(\d+)/,"Opera")||g(/Firefox\/(\d+)/,"Firefox")||g(/Chrome\/(\d+)/,"Chrome")||(/Safari/.test(u)&&g(/Version\/(\d+)/,"Safari"))||"Browser";
+    const os=/Windows/.test(u)?"Windows":/iPhone|iPad/.test(u)?"iOS":/Mac OS/.test(u)?"macOS":/Android/.test(u)?"Android":/Linux/.test(u)?"Linux":"other";
+    return `${b} on ${os}, screen ${screen.width}x${screen.height}`;
+  }
+  function emailFields(q,em,o){ // o: {model, modelMissing, drawing, attachments}
+    const low=!!lowNote(), att=attentionText(q,low,o), L=leadTime(q.p), zip=$("cZip").value.trim(), v=x=>x||"-";
+    const f={ // the glance: one short value per field
+      estimate:S.qno.replace(/^estimate-/i,""), total:usd(q.total), "Parts":String(q.p.qty),
+      "Material":`${q.m.label} (${q.m.pn}, ${q.m.hard})`, "Color":q.c.label, "Finish":`${S.surface==="smooth"?"Production":"Prototype"} surface, ${FIN[S.finish].toLowerCase()}`,
+      "Size":`${partDims().map(x=>num(x,2)).join(" x ")} in`, "Drawing":o.drawing,
+      "Delivery":S.ship==="pickup"?`Pickup, ${L.pickup.replace(/^Ready for pickup /,"ready ")}`:`${SHIPN[S.ship].replace(/ \(estimate\)$/,"")} to ${zip||"no ZIP"}, ${L[S.ship].split(" · ").pop()}`,
+      "Customer notes":$("cNotes").value.trim()||"None",
+      "Name":v($("cName").value.trim()), "Company":v($("cCompany").value.trim()), email:em, "Phone":v($("cPhone").value.trim())};
+    if(att) f["Attention"]=att;
+    f["Details"]="Below: material and mold numbers, files, and the data for the MoldShop import.";
+    Object.assign(f,{"Materials and mold":materialsText(q),"Model":o.model,"Import data":importText(q),"Attachments":o.attachments});
+    return f;
+  }
+
   /* ---------- part file for Vitrus: a small 3MF review copy ----------
      The customer's STL is usually too big to email (kept under 3 MB so the send finishes in seconds), so the page makes
      a compact 3MF: shared corner points instead of repeated ones, coordinates rounded to 0.01 mm, zipped.
@@ -2225,7 +2308,6 @@ const DYES = [
     });
     return {ok,backed};
   }
-  const deviceInfo=()=>`${navigator.userAgent} · screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight}`;
   // ---- delivery ----
   function estimateFiles(plan,pdf,drawing){
     const A=CONFIG.attach, files=[];
@@ -2240,7 +2322,6 @@ const DYES = [
   async function sendBasin(fields,files,onProgress){
     const fd=new FormData();
     Object.entries(fields).forEach(([k,v])=>{if(!k.startsWith("_")) fd.append(k,String(v));});
-    fd.append("_subject",fields._subject);
     files.forEach(([k,v])=>fd.append(k,v));
     const bytes=files.reduce((s,x)=>s+x[1].size,0)+2e4, limit=Math.min(120000,20000+bytes/60); // ~60 kB/s worst case, plus 20 s
     const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),limit), t0=performance.now();
@@ -2258,7 +2339,7 @@ const DYES = [
   async function sendText(fields,why,fileNames){
     const note=`Basin didn't take this estimate (${why}). This is the text-only copy.`+(fileNames.length?` The files (${fileNames.join(", ")}) follow from FormSubmit with the same estimate number; if they don't arrive, ask the customer for them.`:"");
     const data={}; Object.entries(fields).forEach(([k,v])=>{if(!k.startsWith("_")) data[k]=String(v);});
-    data["Delivery"]=note;
+    data["Backup note"]=note;
     const subject=`${fields._subject} (text copy)`;
     const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),15000);
     try{
@@ -2288,20 +2369,14 @@ const DYES = [
     if(!$("cRights").checked){st.className="status err";st.textContent="Please confirm you have the rights to share this design (checkbox above).";$("cRights").focus();return;}
     if(IN_VIEWER){st.className="status err";st.textContent="Sending is turned off in this preview. On your website, this sends the estimate to Vitrus and opens the save-as-PDF dialog.";return;}
     const q=quoteData(), btn=$("send"); btn.disabled=true; st.className="status"; st.textContent="";
-    const fields={
-      _subject:`RFQ - ${S.qno.replace(/^estimate-/i,"")} - ${em} - ${usd(q.total)}`, _template:"table", _captcha:"false",
-      estimate:S.qno.replace(/^estimate-/i,""), total:usd(q.total), // plain names for the Basin subject: RFQ - {{estimate}} - {{email}} - {{total}}
-      "Estimate number":S.qno, "Rights confirmed":"Yes, customer confirmed they own or may share the design (or an NDA is in place)", "Small order":lowNote()?`Yes, under ${SMALL_QTY} castings; the customer saw the small-order note (scheduled around larger orders, poor mold value)`:"No", "Marketing consent":"Yes, by submitting (notice shown beside the Send button)", name:$("cName").value.trim(), email:em, company:$("cCompany").value.trim(), phone:$("cPhone").value.trim(),
-      "Ship to ZIP":S.ship==="pickup"?"Pickup":$("cZip").value.trim(), notes:$("cNotes").value.trim(), "Estimated total":usd(q.total), "Repeat order":S.repeat?`Yes, invoice ${S.invoice}; credit ${usd(q.p.repeatCredit)} (one mold) applied, verify the invoice`:"No", "Estimator version":VERSION,
-      "Part file":$("cAttach").checked&&stl?`${S.qno}.3mf in the email with files`:"Not included", "Export-controlled (ITAR)":"No (customer confirmed)",
-      "Dimensioned drawing":dwg==="yes"?`${dwgF.name} (${num(dwgF.size/1e6,2)} MB) in the email with files`:"None; work from the model", "Quote details":quoteText(q), "Shop numbers (not shown to customer)":backendText(q), "Device":deviceInfo()};
     veilOn("Preparing your files…"); await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
     const plan=await filePlan();
-    let pdf=null, pdfNote=""; try{pdf=await estimatePdf();pdfNote=`${S.qno}-estimate.pdf attached (the estimate as the customer saw it).`;}catch(e){pdfNote=`Couldn't make the PDF copy (${e.message}).`;}
-    fields["Part file"]=plan.note; fields["Estimate PDF"]=pdfNote; delete fields["Info-only copy"];
-    if(dwg==="yes") fields["Dimensioned drawing"]=`${S.qno}-drawing.pdf attached (${dwgF.name}, ${num(dwgF.size/1e6,2)} MB)`;
+    let pdf=null; try{pdf=await estimatePdf();}catch(e){}
     const files=estimateFiles(plan,pdf,dwg==="yes"?dwgF:null);
-    fields["Attachments"]=files.length?files.map(x=>x[1].name).join(", "):"None";
+    const fields={_subject:`CastRFQ - ${S.qno.replace(/^estimate-/i,"")} - ${usd(q.total)}`, _template:"table", _captcha:"false",
+      ...emailFields(q,em,{model:plan.send?`${S.qno}.3mf attached (review copy; get the customer's full file for the master)`:"Not attached",
+        modelMissing:plan.send?"":plan.note, drawing:dwg==="yes"?"Yes, attached":"No, work from the model",
+        attachments:files.length?files.map(x=>x[1].name).join(", "):"None"})};
     const bar=$("loaderBar"), fill=bar.firstElementChild; fill.style.width="0"; bar.hidden=false;
     const show=(k,msg)=>{fill.style.width=(k*100).toFixed(1)+"%"; veilMsg(msg+(k<1?` ${Math.round(k*100)}%`:""));};
     const guard=e=>{e.preventDefault();e.returnValue="";}; window.addEventListener("beforeunload",guard); // closing mid-send asks first
@@ -2316,7 +2391,7 @@ const DYES = [
         const text=await sendText(fields,b.why,names);
         let fr=null;
         if(files.length){
-          const ff={...fields,_subject:`${fields._subject} (files)`,"Delivery":`Files for ${S.qno}. Basin didn't take this estimate (${b.why}); the details came separately as a text-only email.`};
+          const ff={...fields,_subject:`${fields._subject} (files)`,"Backup note":`Files for ${S.qno}. Basin didn't take this estimate (${b.why}); the details came separately as a text-only email.`};
           try{fr=await postEstimate(ff,plan.send?plan.f:null,pdf,dwg==="yes"?dwgF:null,k=>show(0.3+0.7*k,"Sending your files…"));}catch(e){fr={ok:false};}
           filesOk=!!(fr&&fr.ok);
         }
@@ -2333,9 +2408,14 @@ const DYES = [
         (result==="backup"&&files.length&&!filesOk?" If we can't open your files, we'll ask you to email them.":"")+` To keep a copy, use the "Save estimate PDF" button.`;
       refresh(); st.scrollIntoView({block:"nearest"});
     }
-    btn.disabled=false;
+    btn.disabled=false; refresh();
   }
-  $("send").addEventListener("click",send);
+  // one send at a time, plus a 4 s cooldown after it ends: a fast double click or a click during the "Sent" fade can't file a second RFQ
+  let sendLock=false;
+  $("send").addEventListener("click",async e=>{
+    e.preventDefault(); if(sendLock||$("send").disabled) return; sendLock=true;
+    try{await send();}finally{setTimeout(()=>{sendLock=false;},4000);}
+  });
   async function saveBlob(name,blob){
     
     const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -2411,7 +2491,8 @@ const DYES = [
     
     document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("on",i===S.step);s.classList.toggle("done",i<S.step);});
     $("back").disabled=S.step===0||S.busy;
-    $("send").textContent=S.revised?"Update estimate and send":"Send & save estimate";
+    const sentAsIs=S.sent&&!S.revised; // sent and unchanged: a second click would file a duplicate RFQ
+    $("send").textContent=S.revised?"Update estimate and send":sentAsIs?"Sent":"Send & save estimate"; $("send").disabled=sentAsIs||S.busy;
     $("next").hidden=S.step===3; $("send").hidden=S.step!==3; $("consent").hidden=S.step!==3; $("print").hidden=S.step!==3||!S.sent;
     
     $("next").disabled=!canNext()||S.busy;
