@@ -166,6 +166,7 @@ textarea.tb{height:auto;min-height:74px;padding-top:6px;resize:vertical}
 .linebar .lb i{width:12px;height:12px;border-radius:2px;border:1px solid #0003}
 .linebar .lb small{color:#5b6675;font-size:12px}
 .linebar .lb.on{border-color:#18626D;box-shadow:inset 0 0 0 1px #18626D;background:#eef5f6}
+.qrow{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .linkbtn{font:inherit;color:#18626D;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .view canvas.vcube{position:absolute;right:4px;top:4px;width:116px;height:116px;touch-action:auto;cursor:default}
 .view .empty{position:absolute;inset:0;display:grid;place-items:center;color:#7a8696;font-size:14px;pointer-events:none;padding:16px;text-align:center}
@@ -645,7 +646,9 @@ input[type=range]{width:100%;accent-color:#18626D}
           <div class="colA">
             <fieldset class="group">
               <legend>Quantity</legend>
-              <label class="field" style="max-width:220px"><span>How many castings?</span><input class="tb num js-qty" type="number" min="1" step="1" inputmode="numeric" aria-label="How many castings"></label>
+              <div class="qrow"><label class="field" style="max-width:220px"><span>How many castings?</span><input class="tb num js-qty" type="number" min="1" step="1" inputmode="numeric" aria-label="How many castings"></label>
+                <button type="button" class="btn" id="qtyAll" hidden title="Give every part in the order this quantity">Set Qty for All</button></div>
+              <p class="fine" id="qtyAllNote" hidden></p>
               <div class="info warn js-lownote" hidden></div>
               <p class="fine" style="margin-top:4px" id="moldNote"></p>
             </fieldset>
@@ -1865,7 +1868,7 @@ const DYES = [
   function renderLineBars(){ // the part picker (a dropdown) on screens 2 and 3, and the small part preview on screen 2
     document.querySelectorAll(".js-linebar").forEach(el=>{
       el.hidden=!S.lines; if(!S.lines) return; saveLine();
-      const opts=S.lines.map((L,i)=>{const m=matById(L.mat); return `<option value="${i}"${i===S.li?" selected":""}>${esc(lineName(i))} · ${esc(m.label)}</option>`;}).join("");
+      const opts=S.lines.map((L,i)=>{const m=matById(L.mat); return `<option value="${i}"${i===S.li?" selected":""}>${esc(lineName(i))} · ${esc(m.label)} · Qty ${lineQty(i)}</option>`;}).join("");
       const sel=el.querySelector("select");
       if(!sel){el.innerHTML=`<label class="field lb-f"><span>${S.mode==="assembly"?`Assembly of ${S.lines.length} parts`:`${S.lines.length} parts`} · each part gets its own material</span><select class="combo">${opts}</select></label>`;
         el.querySelector("select").addEventListener("change",e=>setLine(+e.target.value));}
@@ -1990,6 +1993,7 @@ const DYES = [
     const t=pickTri(x,y), b=t<0?-1:stl.comp[t], g=b<0?null:(stl.bodies[b].signed>0?(groupOf(b)||[b]):null);
     S.selPiece=g&&!(S.selPiece&&S.selPiece[0]===g[0])?g:null; geomChanged(); renderPickTools();
   }
+  function renderQtyAll(){const b=$("qtyAll"); if(b) b.hidden=!(S.lines&&S.mode==="separate"&&S.step===1);}
   function renderPickTools(){const b=$("delBtn"); if(b) b.hidden=!(S.selPiece&&S.step===0&&S.lines);}
   function deletePiece(){ // remove the selected part (and any voids inside it); Undo brings it back
     if(!S.selPiece||!S.lines) return; const P=stl.P, del=new Set(S.selPiece), bb=stl.bodies.map(()=>[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]);
@@ -2072,6 +2076,9 @@ const DYES = [
   $("delBtn").addEventListener("click",deletePiece);
   document.addEventListener("keydown",e=>{if((e.key==="Delete"||e.key==="Backspace")&&S.step===0&&S.selPiece&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault(); deletePiece();}});
   document.querySelectorAll('input[name=omode]').forEach(r=>r.addEventListener("change",()=>setMode(r.value)));
+  // "Set Qty for All" (screen 2, separate parts): every part gets the quantity in the box
+  $("qtyAll").addEventListener("click",()=>{if(!S.lines) return; saveLine(); const q=Math.max(1,S.qty||1); S.lines.forEach(L=>L.qty=q);
+    const n=$("qtyAllNote"); n.textContent=`All ${S.lines.length} parts set to ${q}.`; n.hidden=false; clearTimeout(n._t); n._t=setTimeout(()=>{n.hidden=true;},2500); renderList(); refresh();});
   /* Quantity: one value, editable on every step (each .js-qty box shows it). Any quantity from 1 is allowed;
      under SMALL_QTY (the worksheet's minimum, 3) a note says small orders wait behind larger ones and that a mold
      for one or two castings isn't a good value. Pewter is exempt: its molds are cheap and metal is recovered. */
@@ -2083,7 +2090,7 @@ const DYES = [
     const t=lowNote(); document.querySelectorAll(".js-lownote").forEach(n=>{n.hidden=!t; n.textContent=t;});
   }
   document.querySelectorAll(".js-qty").forEach(b=>{
-    b.addEventListener("input",()=>{const v=Math.round(+b.value||0); if(v>=1&&v<=100000){S.qty=v; syncQty(b); refresh();}});
+    b.addEventListener("input",()=>{const v=Math.round(+b.value||0); if(v>=1&&v<=100000){S.qty=v; syncQty(b); if(S.step===1) renderList(); refresh();}}); // the list's "each" prices follow the quantity
     b.addEventListener("change",()=>{b.value=S.qty; syncQty();});
   });
   $("moldNote").textContent=PRICING.moldPolicy==="line"?"Silicone molds are made for your part and listed on the estimate.":PRICING.moldPolicy==="built-in"?"Silicone molds are made for your part; their cost is included in the price per casting.":"Silicone molds are made for your part and included at no charge.";
@@ -2939,7 +2946,7 @@ const DYES = [
       if(S.step===2) renderLook(lm,lc);
     }
     if(S.step===3) renderQuote();
-    syncQty(); renderLineBars(); renderPickTools();
+    syncQty(); renderLineBars(); renderPickTools(); renderQtyAll();
     
     document.querySelectorAll(".step").forEach((s,i)=>{s.classList.toggle("on",i===S.step);s.classList.toggle("done",i<S.step);});
     $("back").disabled=S.step===0||S.busy;
