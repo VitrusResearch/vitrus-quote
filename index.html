@@ -2035,7 +2035,7 @@ const DYES = [
      {{estimate}} - {{total}}", From name {{email}}, reply-to) and estimate + Attachments (cast_filer.py). The blocks
      are "Label: value" lines, which the shop import reads. */
   const lbs=x=>`${num(x,x<10?2:1)} lb`;
-  function materialsText(q){ // detail: pull quantities for reading deeper (MoldShop will make the real work order)
+  function materialsText(q){ // detail: pull quantities for reading deeper
     const p=q.p, mc=p.mc, m=q.m, molds=mc.molds;
     return [`Casting material: ${num(p.need,1)} in3${m.lbPerIn3?` (${lbs(p.need*m.lbPerIn3)})`:""}, sprues and vents included`,
       ...(p.pack&&p.cv?[`Kits: ${p.cv.list.map(([k,n])=>`${n} x ${num(k.in3,0)} in3`).join(" + ")}`]:[]),
@@ -2073,7 +2073,7 @@ const DYES = [
       "Customer notes":$("cNotes").value.trim()||"None",
       "Name":v($("cName").value.trim()), "Company":v($("cCompany").value.trim()), email:em, "Phone":v($("cPhone").value.trim())};
     if(att) f["Attention"]=att;
-    f["Details"]="Below: material and mold numbers, files, and the data for the MoldShop import.";
+    f["Details"]="Below: material and mold numbers, files, and the data for the shop import.";
     Object.assign(f,{"Materials and mold":materialsText(q),"Model":o.model,"Import data":importText(q),"Attachments":o.attachments});
     return f;
   }
